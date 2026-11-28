@@ -1,6 +1,6 @@
 # Wirebot prototype runtime bill of materials
 
-**First inventory pass: November 28, 2026. Status: iterative until complete.** This is the public, expression-ordered crosswalk from prototype capabilities to installer and onboarding requirements. It is not an install manifest or a live configuration export. The [expression package BOM](16-wirebot-five-expression-package-bill-of-materials.md) owns package inclusion and entitlement; use the [installer gap register](15-wirebot-five-model-greenfield-brownfield-installer-gap-register.md) for remediation. The restricted inventory holds deployment-specific names, versions, operational evidence and private repository links.
+**Version: 0.2.0-review. First inventory pass and latest reconciliation: November 28, 2026. Status: iterative until complete.** This is the public, expression-ordered crosswalk from prototype capabilities to installer and onboarding requirements. It is not an install manifest or a live configuration export. The [expression package BOM](16-wirebot-five-expression-package-bill-of-materials.md) owns package inclusion and entitlement; use the [installer gap register](15-wirebot-five-model-greenfield-brownfield-installer-gap-register.md) for remediation. The restricted inventory holds deployment-specific names, versions, operational evidence and private repository links.
 
 > **Inventory and Setup Agent:** Keep this matrix iterative until complete. Reconcile it after installer, onboarding or runtime changes and when new live evidence arrives. Add or retire a stable row before changing what is inherited. Record owner, package disposition, exact version or contract, discovery path, authority, test and receiver/effect evidence (or a reasoned exclusion) in the owning record. Never use discovery as authorization to install, enable or copy a live job. Maintain one public crosswalk and one restricted evidence companion.
 
@@ -9,6 +9,90 @@
 **Level 1 is model-free.** Fixed rules, scheduling, health checks, alarm decisions, receipts and their configured delivery must not require a model. This is an execution property, not an expression. Proto can use one-shot safety checks and the host can have its own maintenance, but **no Wirebot-owned recurrence or recurring alarm ships in Proto**. From least to greatest: **Proto → Tempo → Crew → Chief → Sovereign**. A higher expression inherits compatible, authorized capability contracts; it does not inherit enabled jobs, accounts, access, credentials, state, topology or provider defaults.
 
 For inventory evidence, distinguish **documented → present → loaded/registered → exercised → outcome verified**. Registered or enabled does not prove execution; successful execution does not prove delivery or an authorized business effect. Track disabled, held, historical and out-of-scope objects separately, never as install defaults. Keep these evidence states separate from package disposition (required, selectable, conditional or excluded). Examples below are capability families to reconcile, not a claim every component is in active use or every check has passed.
+
+## Commercial crosswalk — 2026-11-28
+
+Prices are USD per month, observed on [wirebot.chat](https://wirebot.chat/) on 2026-11-28 for the five Expressions. A displayed price is not an independently verified paid SKU, active lease, bundled inference, production fulfillment or release qualification. The merchant remains the price/offer authority; record the observation date and source on every revision. One is separately identified and is **a proposal, not an available paid offer**.
+
+| Offer ID (BOM reference, not a merchant SKU) | Offer | USD/month | Commercial state | Capability boundary | Original installer graph |
+| --- | --- | ---: | --- | --- | --- |
+| WB-O01 | Wirebot One | 59 (proposed) | Proposed bounded entry subscription; not approved for charge or activation | One predefined Follow-Through job and one scoped Workstream | Conditional applicability overlay; no new graph node or Expression chain |
+| WB-E01 | Proto — Maker | 299 | Publicly displayed | Bounded interactive useful work; no packaged recurrence or workforce | 23 common gates + 19 Proto = 42 |
+| WB-E02 | Tempo — Steward | 449 | Publicly displayed | Proto + approved routines, schedules and alarms | 42 + 16 = 58 |
+| WB-E03 | Crew — Foreman | 799 | Publicly displayed | Tempo + bounded workforce, Foreman and specialists | 58 + 16 = 74 |
+| WB-E04 | Chief — Chief of Staff | 1,599 | Publicly displayed | Crew + persistent owner-wide Life and Business coordination | 74 + 16 = 90 |
+| WB-E05 | Sovereign — Operating Partner | 2,999 | Publicly displayed | Chief + contracted owner-controlled estate, custody and recovery | 90 + 21 = 111 |
+
+**Wirebot One** is a distinct proposed offer/package discriminant, **not a sixth Expression, a discounted Proto, or Tempo rights**. Recovered proposal (Nov 22, reconciled Nov 27): one predefined Follow-Through job, one Focusa Workstream, one weekly scheduled run, up to eight manual runs/month, one integration, owner-provided inference and Go/qualified-channel delivery. Scope counters belong at the issuer and admitted runtime, not the UI; retries, billing reset, template change, exact product identity, release manifest, hosting and economics remain unqualified. The restricted companion references the owning offer/installer/Go proposals. No distinct Wirebot Two contract has been recovered; do not invent one. Other candidate configurations and unapproved add-on prices remain in the restricted commercial source, not the public retail catalogue.
+
+Care+ is separate optional coverage, not a sixth Expression, a mandatory step, or a substitute for native Guardian installation or independent licenses. Operator Deployment, third-party inference, hosting and separately owned product rights are distinct commercial dimensions. Do not infer customer costs or recurring entitlements from these display prices. No public purchase CTA, SKU assignment, billing change, or launch authorization is implied by this inventory.
+
+## Component and application coverage index
+
+This is a **logical, source-grounded reconciliation index** keyed to the existing WB/OC rows and installer gates. It complements, does not replace, the [package BOM](16-wirebot-five-expression-package-bill-of-materials.md) and proposed [inclusion/service manifest](https://github.com/Startempire-Wire/agent-driven-life-business-os/pull/48). One column is separate because its restricted template is not inherited by the five Expressions. Each row must acquire an exact source/artifact, visibility, owner and evidence reference in the restricted companion. Public source URLs are included where already public; private owners remain logical labels here. Unknowns do not authorize inclusion.
+
+Legend: **F** = logical foundation/required boundary; **B** = bounded scope or mission only; **C** = conditional/selected/independent grant; **H** = host or delivery surface, not inherited agent entitlement; **D** = contracted Sovereign profile; **L** = later voluntary client; **—** = not packaged; **?** = unresolved applicability. For One, all entries are proposed. For all packages, F is an intended contract, not proof of an installed or separately licensed binary. A native physical service may be conditional behind a logical boundary; resolve exact versions and grants in the source-owned manifest.
+
+| ID | Component, application or dependency | One | Proto | Tempo | Crew | Chief | Sovereign | Existing installer join / owning boundary |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CI-01 | Wirebot website, Explorer, Your Wirebot, checkout handoff | H | H | H | H | H | H | P00–P02, P12; website/merchant |
+| CI-02 | Canonical commerce: WordPress, EDD, Stripe, licensing, signed issuer/lease, recovery | H | H | H | H | H | H | P00–P12; merchant, not customer-local mandatory software |
+| CI-03 | Setup and Readiness / installer CLI / desktop wrapper (Tauri target) | H | H | H | H | H | H | P13–P17, PRO-05–07/17–18; qualified platform builds only |
+| CI-04 | Wirebot Go browser/PWA, phone and desktop | H | H | H | H | H | H | P18–P22; initial primary experience, private gateway/session and real outcome |
+| CI-05 | Full Wirebot App | L | L | L | L | L | L | P22; later optional attachment, no forced migration or second purchase |
+| CI-06 | Provisioning, onboarding, protected activation and private gateway | H | H | H | H | H | H | P12–P18; exact owner/device, no legacy shared-tier inference |
+| CI-07 | Host OS, supported system packages, container/runtime tooling, private connectivity and model account | C | C | C | C | C | D | P13–P17, PRO-07–08, SOV-01–06; source-owned platform/topology selection |
+| CI-08 | Pi / compatible interactive runtime, provider adapter | B | F | F | F | F | F | WB-P03; PRO-08/10; one qualified provider and exact account |
+| CI-09 | Wirebot Core API / runtime authority / operating relationship | B | F | F | F | F | F | WB-P01–03; P18, CHF-03–07; logical admission, not blanket daemon install |
+| CI-10 | Context Core / Operator World Model | B | B | B | B | F | F | WB-P06/H02; PRO-12, CHF-08–10; scope grows by contract |
+| CI-11 | [Focusa](https://github.com/Startempire-Wire/focusa), Pi extension, Workstreams/Workpoints/Trajectories, Reflex Primitives, Evidence | B | F | F | F | F | F | WB-P04/OC-01; PRO-09–12; independent product rights preserved |
+| CI-12 | [UIAI Engine](https://github.com/WPUIAI/uiai-engine), browser, native/agent interfaces, EPWA evidence | B | F | F | F | F | F | WB-P05/OC-02; PRO-11–15; scope and real action/receipt proof |
+| CI-13 | OpenClaw gateway | C | — | C | C | F | F | WB-P03/H01; selected owner or CHF-03, no universal Proto requirement |
+| CI-14 | Bounded task continuity, correction and memory synchronization boundary | B | B | B | B | F | F | WB-P06/H02; PRO-12/16, CHF-08, SOV-11; exact store/sync adapter conditional |
+| CI-15 | Mem0, Letta, embeddings and compatibility proxy | C | C | C | C | C | C | WB-H02; CHF-08, SOV-08/11; distinct stores, pin selected artifacts |
+| CI-16 | Portable Memory / Master Loop / Observer and Perpetua | — | B | B | B | F | D | WB-P06/H01/H02/S02; existing continuity contract only; full owner-wide loop not lower-tier entitlement |
+| CI-17 | SOVOS Routine Library and Compiler, native scheduler and receipt ledger | B | — | F | F | F | F | WB-T01/T05; TMP-02–15; One predefined template only, no custom compilation right |
+| CI-18 | Model-free alarms, sensor checks, missed-run recovery | B | — | F | F | F | F | WB-T02/T03/OC-03–04; TMP-08–15; One only for its admitted run; host safeguards independent |
+| CI-19 | Workforce Composer, Foreman, specialist workers, queue and worker contracts | — | — | — | F | F | F | WB-C01/C02/OC-05; CRW-02–15; no lower-tier packaged workforce |
+| CI-20 | [Focusa Workforce Extension](https://github.com/Startempire-Wire/Focusa-Workforce-Extension) | — | — | — | C | C | C | WB-C01/C02; CRW-05–13; independently selected worker interface |
+| CI-21 | Flow Mesh API, projection and adapters; identity service | — | — | C | B | B | D | WB-C01/H02/S01; CRW-09–15, SOV-10; not source execution/authority |
+| CI-22 | Work routing, external worker/compute adapters | — | — | — | C | C | C | WB-C01/S01; CRW-07–13; selected source only, no cutover inferred |
+| CI-23 | Persistent Chief orchestration, cross-domain operating pulse | — | — | — | — | F | F | WB-H01/H02; CHF-03–15 |
+| CI-24 | Agent KB API, Agent Wiki/Wiki.js, knowledge CLI and policy lookup | C | C | C | C | C | D | WB-P01/H02; SOV-09; exact source/release unresolved where unavailable |
+| CI-25 | Autonomy Guard and Server Guardian (separate safeguards) | C | C | C | C | C | D | WB-T02/T03/S01; SOV-12 reuse; optional Care+ does not create a duplicate agent/daemon |
+| CI-26 | Discord and other channel adapters | C | C | C | C | C | C | WB-P03/H03; P18/P22, CHF-05/15; Go first, no mandatory Discord |
+| CI-27 | [Wirebot Voice Relay](https://github.com/Startempire-Wire/wirebot-voice-relay), STT/TTS, meeting/voice adapters | — | C | C | C | C | C | WB-H03/OC-08–10; SOV-13; advanced media conditional and qualified; no implied duplex/meeting permission |
+| CI-28 | Advisory API, compatibility routing/proxy and identity/pairing | C | C | C | C | C | C | WB-P03/H02; P11–18, CHF-06, SOV-08; separate trust/permission boundaries |
+| CI-29 | Host backup, integrity, recovery, export, migration and estate observability | C | C | B | B | B | D | WB-T04/S01/S02; PRO-16, TMP-10/13, SOV-05/16–20; Proto has no Wirebot-owned recurring backup |
+| CI-30 | Optional external sources: GitHub, Workspace, CRM, Cloudflare, channels, other MCP/API providers | B | C | C | C | C | C | WB-T05/H02; P18, SOV-14; provider relationship, not installed Wirebot-owned software |
+| CI-31 | Optional Network / Scoreboard / WINS relationship | C | C | C | C | C | C | Explicit independent Network consent; never required for standalone first value or Sovereign custody |
+| CI-32 | Optional Care+ coverage | C | C | C | C | C | C | Existing checkout/activation overlay and SOV-12; separate grant and coverage, no price or scope assumed |
+
+**Scope reconciliation flags:** The existing package BOM and proposed service manifest allow multiple placement profiles and say no default dedicated environment for Proto–Chief. The later One offer/installer planning preserves the owner's customer VPS + Tailscale direction; reconcile shared/managed alternatives, actual cost responsibility and supported topology in the authoritative contracts before activation. Do not silently reinterpret either source as approval of a new customer topology. The exact Core/Context/Memory Sync physical composition, Guardian applicability, lower-tier selected media, and Agent KB release custody need source-owner qualification; no expansion of the five packages is approved by this crosswalk. The earlier OC-08–10 eligibility for expanded voice/meeting packages remains the governing runtime boundary unless explicitly changed; CI-27 C denotes optional related interface discovery, not lower-tier expanded-voice entitlement.
+
+## Installer reconciliation: preserve all 111 original steps
+
+The original graph contains 23 P00–P22 common gates and 88 Expression steps: PRO-00–18, TMP-00–15, CRW-00–15, CHF-00–15, SOV-00–20. Its 111-step digest, ordered dependencies and source-owned applicability are unchanged. Existing installer proposals reconcile Care+ and Go-first using 12 conditional review checkpoints; those are not additional unconditional operations. One requires an exact separately approved manifest/applicability overlay, never a 112th step, invented sixth chain or Proto alias.
+
+| Existing gates | What the inventory must account for | Evidence required |
+| --- | --- | --- |
+| P00–P12 | CI-01/02/06: selection, merchant price/payment, identity, license, signed lease, device activation | Exact paid line, owner, offer/package, independently owned grants and recovery; no duplicate charge/license |
+| P13–P17 / PRO-05–12 | CI-03/07–15: read-only target audit, release, minimal substrate, provider → Pi → Focusa → UIAI → admitted delta | Greenfield/brownfield/mixed plan; exact native release, compatible artifact/digest and scoped install/reuse/repair/hold/rollback receipts |
+| P18–P22 / PRO-13–18 | CI-04/05/06/09–12/26: verified private gateway, partner identity, first useful work and Go handoff | Real source-side outcome, owner-visible receipt, browser/PWA relaunch and recovery; later full App attachment only |
+| TMP-00–15 | CI-17/18/29: exact routine grant, template, blueprint, instance, actual scheduler, alarms and receipt | Natural run, dedupe, model-free detection, pause/recovery and intended receiver |
+| CRW-00–15 | CI-19–22: commissioned workforce, isolated workers, accepted assignment and evidence | One writer, native worker activity, lifecycle/settlement and accepted effect |
+| CHF-00–15 | CI-09/10/13–16/23/26–28: persistent Chief, continuity and cross-domain authority | Durable owner identity, exact scope, real accepted outcome, no duplicate effects |
+| SOV-00–20 | CI-07/21/24/25/29: contracted estate, service lockfile, private mesh, knowledge, memory, Guardians, connectors, exit | SOV-12 reuse for Guardians; actual restore/export/failover, source endpoint and full acceptance |
+| Existing conditional overlay | CI-32: optional Care+, Go-first, One applicability | Distinct grant, absent/pending Care+ does not block base; only existing applicable operations dispatch |
+
+The public crosswalk is not the executable graph or runtime manifest. Installer proposals, simulation and local source tests are not live installation proof. Track exact owner/operation and failure evidence in the restricted companion, including disconnected sources, unresolved ownership and deliberately excluded apps. The complete machine/deployment inventory is still open.
+
+## Revision and maintenance rules
+
+- 2026-11-28 / v0.1.0 — original prototype inventory; all original WB/OC/I rows retained.
+- 2026-11-28 / v0.2.0-review — commercial observations, One proposal, CI component/application coverage index and 111-step reconciliation added; no entitlement, graph, runtime, deployment, checkout or public sales changes authorized.
+- Keep stable IDs; append additions with date, source revision, visibility, owner, applicability, package status, observed state and evidence/explicit exclusion. Changes in source-owned pricing, offers or dependency manifests require dated reconciliation, not copying stale prices or replacing authoritative manifests.
+- Reconcile public and restricted records after each owning release/installer/offer change. A private repo ID belongs only in the restricted companion; never copy raw deployment names, secrets, customer data, private PR URLs or live configuration into this public crosswalk. Escalate unresolved ownership, conflicting applicability, or proposed scope change instead of silently adding/removing a component. Maintain one owning inventory and references, not new duplicate execution systems.
 
 ## Matrix by first eligible expression
 
