@@ -28,6 +28,8 @@
 
 ## Master Loop — full specified implementation
 
+**P0 — Integrated Drives and Outcome Reinforcement (owner direction 2026-11-28):** [v1.0.0 implementation specification](SOVOS_INTEGRATED_DRIVES_AND_REINFORCEMENT_SPEC.md). Compose existing primitives, implement missing seams, verify real autonomous outcomes and reciprocal learning across all qualified surfaces. This is an implementation obligation, not runtime completion or an expanded authority grant.
+
 **Owner clarification:** [09 — Composable, transparent and agent-first components](09-sovos-master-loop-composable-provenance-and-agent-first-contract.md)
 applies across documents02–08 and existing component tasks. The Master Loop is
 one coordinating loop containing distinguishable interacting/nested loops, with
