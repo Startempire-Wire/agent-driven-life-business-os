@@ -5,6 +5,8 @@
 **Scope:** Reuse the existing Golden Path discovery/bootstrap assets and Wirebot App onboarding contracts to plan the five models: Proto, Tempo, Crew, Chief, Sovereign. The four models above Proto must be integrated into the Wirebot App.  
 **Authority:** The Golden Path and existing product owners remain authoritative; this document records follow-up work without creating a new runtime, issuer, or task authority.
 
+For live prototype capabilities and the evidence needed to map them to this document, see the [Wirebot prototype runtime BOM](wirebot-prototype-runtime-bom.md). It does not replace this document or authorize installation.
+
 ## 1. Reviewed source and confirmed present behavior
 
 | Existing source | What exists | Current limit / flag |
