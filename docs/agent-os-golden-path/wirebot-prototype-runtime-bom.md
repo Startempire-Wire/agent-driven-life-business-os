@@ -1,8 +1,8 @@
 # Wirebot prototype runtime bill of materials
 
-**Version: 0.3.0. First inventory pass and latest reconciliation: November 28, 2026. Status: iterative until complete.** This is the public, expression-ordered crosswalk from prototype capabilities to installer and onboarding requirements. It is not an install manifest or a live configuration export. The [expression package BOM](16-wirebot-five-expression-package-bill-of-materials.md) owns package inclusion and entitlement; use the [installer gap register](15-wirebot-five-model-greenfield-brownfield-installer-gap-register.md) for remediation. The restricted inventory holds deployment-specific names, versions, operational evidence and private repository links.
+**Version: 0.3.1. First inventory pass and latest reconciliation: November 28, 2026. Status: iterative until complete.** This is the public, expression-ordered crosswalk from prototype capabilities to installer and onboarding requirements. It is not an install manifest or a live configuration export. The [expression package BOM](16-wirebot-five-expression-package-bill-of-materials.md) owns package inclusion and entitlement; use the [installer gap register](15-wirebot-five-model-greenfield-brownfield-installer-gap-register.md) for remediation. This document is the single canonical public software BOM: it includes every identified public and private software repository reference. The [restricted evidence companion](https://github.com/Startempire-Wire/wirebot-installer/blob/main/docs/PROTOTYPE-RUNTIME-EVIDENCE.md) (private repository) retains deployment-specific versions, operational receipts and evidence, not a separate product BOM.
 
-> **Inventory and Setup Agent:** Keep this matrix iterative until complete. Reconcile it after installer, onboarding or runtime changes and when new live evidence arrives. Add or retire a stable row before changing what is inherited. Record owner, package disposition, exact version or contract, discovery path, authority, test and receiver/effect evidence (or a reasoned exclusion) in the owning record. Never use discovery as authorization to install, enable or copy a live job. Maintain one public crosswalk and one restricted evidence companion.
+> **Inventory and Setup Agent:** Keep this matrix iterative until complete. Reconcile it after installer, onboarding or runtime changes and when new live evidence arrives. Add or retire a stable row before changing what is inherited. Record owner, package disposition, exact version or contract, discovery path, authority, test and receiver/effect evidence (or a reasoned exclusion) in the owning record. Never use discovery as authorization to install, enable or copy a live job. Maintain one complete public software BOM; use the restricted evidence companion only for deployment-specific evidence and provenance. A private source reference belongs on the public software row and must be labelled Private.
 
 ## How to read the levels
 
@@ -27,7 +27,7 @@ Prices are USD per month, observed on [wirebot.chat](https://wirebot.chat/) on 2
 
 Care+ is separate optional coverage, not a sixth Expression, a mandatory step, or a substitute for native Guardian installation or independent licenses. Operator Deployment, third-party inference, hosting and separately owned product rights are distinct commercial dimensions. Do not infer customer costs or recurring entitlements from these display prices. No public purchase CTA, SKU assignment, billing change, or launch authorization is implied by this inventory.
 
-## Granular software register — v0.3.0 (2026-11-28)
+## Granular software register — v0.3.1 (2026-11-28)
 
 **This is the primary software BOM: 188 individually identified line items.** CI-01–32 below are navigation/capability rollups, **not** substitutes for these SW rows. The five Expression prices and the separate proposed One price remain in the commercial crosswalk above. Each independently versioned application, daemon, executable, plugin, SDK, library, external provider or explicitly identified source-only component has its own ID. A logical architecture contract is marked as such, not counted as a proven executable. Separate interfaces can share a deployable artifact; record that relationship rather than install twice. A repository can own many rows.
 
@@ -35,230 +35,238 @@ Columns One/P/T/C/H/S = Wirebot One (proposal), Proto, Tempo, Crew, Chief, Sover
 
 The gate column references the immutable 111-step graph; the operation column names entries in the separate 110-operation setup catalogue. These are **crosswalk joins, not new operations**, and a join does not mean a native apply adapter exists. For no install association use —. Older catalogue entries that mark OpenClaw or other components for all offers conflict with the current package contract; preserve both source records and resolve applicability before dispatch. The source-only lower-level crates and app dependencies listed here are candidates, not separate installer operations by inference.
 
-Source references use public repositories where available; exact private repository/path, observed versions, package identities, evidence gaps and private runtime records are maintained under the same SW IDs in the restricted installer companion. This register is an iterative **product-level software inventory**, not a generated lockfile/transitive dependency SBOM or live fleet attestation.
+### Source ownership and visibility
+
+Wirebot is a composed operating stack, not simply a rebranded OpenClaw installation. Pi and OpenClaw provide upstream runtime capabilities; Wirebot's first-party software supplies the surrounding product, cognition/work governance, browser execution, licensing, setup, coordination, continuity, routing, safeguards and client experience. The per-artifact rows distinguish in-house software from upstream dependencies, external providers, source-only candidates and excluded adjacent products.
+
+This inventory references **22 identified first-party repositories: 15 private and 7 public** (repository visibility checked on November 28, 2026). Across the 188 software/related-artifact rows, 39 reference private first-party repositories, 40 reference public first-party repositories, 96 identify upstream or external provider relationships, and 13 have unresolved source ownership or repository access. These are inventory counts, not active installs, license grants, unique deployable binaries or a measure of code ownership by volume. Excluded or optional adjacent products are explicitly marked; do not count them as required runtime dependencies.
+
+**First-party / Private** links disclose the repository identity only; opening them requires authorized GitHub access. **First-party / Public** links identify publicly accessible source repositories; visibility alone does not establish license terms. **Third-party** identifies independently owned runtime, tool or provider dependencies. Unresolved sources are explicitly marked rather than guessed. Exact private implementation paths, deployed versions, raw receipts, tenant-specific settings, secrets and operational evidence remain in the restricted evidence companion under the same SW IDs. No separate private software list is needed to understand which repositories own the artifacts.
+
+This register is an iterative **product-level software inventory**, not a generated lockfile/transitive dependency SBOM or live fleet attestation.
 
 ### A. Purchase, licensing, installation and customer applications (19 rows)
 
-| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source owner |
+| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source repository / ownership / visibility |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SW-001 | Wirebot website | Web app | CI-01 | H | H | H | H | H | H | P00–P02 | `prereq` | Website |
-| SW-002 | WordPress | CMS | CI-02 | H | H | H | H | H | H | P00–P08 | `receipt` | External upstream/provider |
-| SW-003 | Wirebot WordPress theme | Theme | CI-01 | H | H | H | H | H | H | P00–P02 | `prereq` | Website |
-| SW-004 | WPUIAI AI Cloud Admin | WordPress plugin | CI-02 | H | H | H | H | H | H | P06–P12 | `receipt`, `entitlement` | Merchant |
-| SW-005 | Easy Digital Downloads | Commerce plugin | CI-02 | H | H | H | H | H | H | P08–P10 | `receipt` | External upstream/provider |
-| SW-006 | EDD Software Licensing | License plugin | CI-02 | H | H | H | H | H | H | P09–P11 | `entitlement` | External upstream/provider |
-| SW-007 | Stripe Checkout | External payment API | CI-02 | H | H | H | H | H | H | P01–P05 | `receipt` | External upstream/provider |
-| SW-008 | Wirebot signed lease issuer | Issuer module | CI-02 | H | H | H | H | H | H | P10–P12 | `license_handoff`, `license_device_bind` | Merchant |
-| SW-009 | Wirebot Installer | Application | CI-03 | H | H | H | H | H | H | P13–P17 | `release`, `desktop_plan` | Installer |
-| SW-010 | Wirebot Installer CLI | Executable | CI-03 | H | H | H | H | H | H | P14–P17 | `inventory`, `release` | Installer |
-| SW-011 | Wirebot first-host adapter | Installer module | CI-03 | H | H | H | H | H | H | P17 / PRO-07–12 | `base_local`, `server_base` | Installer |
-| SW-012 | SOVOS substrate bootstrap | Shell executable | CI-03 | H | H | H | H | H | H | P14–P17 | `base_local`, `server_base` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-013 | SOVOS brownfield audit | Shell executable | CI-03 | H | H | H | H | H | H | P14 / PRO-05 | `inventory`, `server_inventory` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-014 | Tauri v2 | Desktop framework | CI-03 | C | C | C | C | C | C | P13–P17 | `desktop_agent_path` | External upstream/provider |
-| SW-015 | Wirebot Go | PWA/web app | CI-04 | H | H | H | H | H | H | P18–P22 | `handoff` | Wirebot Go |
-| SW-016 | Wirebot App | Full graphical app | CI-05 | L | L | L | L | L | L | P22 | `handoff` | Wirebot App |
-| SW-017 | Wirebot Provisioning | WordPress plugin | CI-06 | C | C | C | C | C | C | P12–P18 | `partner_identity` | Provisioning |
-| SW-018 | MemberPress | Membership plugin | CI-06 | C | C | C | C | C | C | P12–P18 | `partner_identity` | External upstream/provider |
-| SW-019 | Wirebot private gateway | Gateway boundary | CI-06 | B | F | F | F | F | F | P18–P22 / CHF-03 | `runtime_ready`, `handoff` | Wirebot Core |
+| SW-001 | Wirebot website | Web app | CI-01 | H | H | H | H | H | H | P00–P02 | `prereq` | [Startempire-Wire/wirebot-website](https://github.com/Startempire-Wire/wirebot-website) — **First-party / Private** (restricted access) |
+| SW-002 | WordPress | CMS | CI-02 | H | H | H | H | H | H | P00–P08 | `receipt` | Third-party upstream / provider — exact source or version unpinned |
+| SW-003 | Wirebot WordPress theme | Theme | CI-01 | H | H | H | H | H | H | P00–P02 | `prereq` | [Startempire-Wire/wirebot-website](https://github.com/Startempire-Wire/wirebot-website) — **First-party / Private** (restricted access) |
+| SW-004 | WPUIAI AI Cloud Admin | WordPress plugin | CI-02 | H | H | H | H | H | H | P06–P12 | `receipt`, `entitlement` | [WPUIAI/wpuiai-ai-cloud-admin](https://github.com/WPUIAI/wpuiai-ai-cloud-admin) — **First-party / Private** (restricted access) |
+| SW-005 | Easy Digital Downloads | Commerce plugin | CI-02 | H | H | H | H | H | H | P08–P10 | `receipt` | Third-party upstream / provider — exact source or version unpinned |
+| SW-006 | EDD Software Licensing | License plugin | CI-02 | H | H | H | H | H | H | P09–P11 | `entitlement` | Third-party upstream / provider — exact source or version unpinned |
+| SW-007 | Stripe Checkout | External payment API | CI-02 | H | H | H | H | H | H | P01–P05 | `receipt` | Third-party upstream / provider — exact source or version unpinned |
+| SW-008 | Wirebot signed lease issuer | Issuer module | CI-02 | H | H | H | H | H | H | P10–P12 | `license_handoff`, `license_device_bind` | [WPUIAI/wpuiai-ai-cloud-admin](https://github.com/WPUIAI/wpuiai-ai-cloud-admin) — **First-party / Private** (restricted access) |
+| SW-009 | Wirebot Installer | Application | CI-03 | H | H | H | H | H | H | P13–P17 | `release`, `desktop_plan` | [Startempire-Wire/wirebot-installer](https://github.com/Startempire-Wire/wirebot-installer) — **First-party / Private** (restricted access) |
+| SW-010 | Wirebot Installer CLI | Executable | CI-03 | H | H | H | H | H | H | P14–P17 | `inventory`, `release` | [Startempire-Wire/wirebot-installer](https://github.com/Startempire-Wire/wirebot-installer) — **First-party / Private** (restricted access) |
+| SW-011 | Wirebot first-host adapter | Installer module | CI-03 | H | H | H | H | H | H | P17 / PRO-07–12 | `base_local`, `server_base` | [Startempire-Wire/wirebot-installer](https://github.com/Startempire-Wire/wirebot-installer) — **First-party / Private** (restricted access) |
+| SW-012 | SOVOS substrate bootstrap | Shell executable | CI-03 | H | H | H | H | H | H | P14–P17 | `base_local`, `server_base` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-013 | SOVOS brownfield audit | Shell executable | CI-03 | H | H | H | H | H | H | P14 / PRO-05 | `inventory`, `server_inventory` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-014 | Tauri v2 | Desktop framework | CI-03 | C | C | C | C | C | C | P13–P17 | `desktop_agent_path` | Third-party upstream / provider — exact source or version unpinned |
+| SW-015 | Wirebot Go | PWA/web app | CI-04 | H | H | H | H | H | H | P18–P22 | `handoff` | [Startempire-Wire/wirebot-go](https://github.com/Startempire-Wire/wirebot-go) — **First-party / Private** (restricted access) |
+| SW-016 | Wirebot App | Full graphical app | CI-05 | L | L | L | L | L | L | P22 | `handoff` | [Startempire-Wire/Wirebot-App](https://github.com/Startempire-Wire/Wirebot-App) — **First-party / Private** (restricted access) |
+| SW-017 | Wirebot Provisioning | WordPress plugin | CI-06 | C | C | C | C | C | C | P12–P18 | `partner_identity` | [Startempire-Wire/wirebot-provisioning](https://github.com/Startempire-Wire/wirebot-provisioning) — **First-party / Private** (restricted access) |
+| SW-018 | MemberPress | Membership plugin | CI-06 | C | C | C | C | C | C | P12–P18 | `partner_identity` | Third-party upstream / provider — exact source or version unpinned |
+| SW-019 | Wirebot private gateway | Gateway boundary | CI-06 | B | F | F | F | F | F | P18–P22 / CHF-03 | `runtime_ready`, `handoff` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
 
 ### B. Host tools, private connectivity and credential custody (22 rows)
 
-| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source owner |
+| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source repository / ownership / visibility |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SW-030 | Git | CLI | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-07 | `git_tools` | External upstream/provider |
-| SW-031 | GitHub CLI (gh) | CLI | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-07 | `git_tools`, `github_owner` | External upstream/provider |
-| SW-032 | curl | CLI | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-07 | `base_local`, `server_base` | External upstream/provider |
-| SW-033 | Python 3 | Runtime | CI-07 | C | C | C | C | C | C | P14–P17 | `base_local`, `server_base` | External upstream/provider |
-| SW-034 | Node.js | Runtime | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-08 | `base_local`, `pi`, `server_toolchains` | External upstream/provider |
-| SW-035 | npm | Package manager | CI-07 | C | C | C | C | C | C | P14–P17 | `base_local`, `server_toolchains` | External upstream/provider |
-| SW-036 | Go toolchain | Compiler | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-06 | `server_toolchains` | External upstream/provider |
-| SW-037 | Rust compiler | Compiler | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-09 | `server_toolchains` | External upstream/provider |
-| SW-038 | Cargo | Package manager | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-09 | `server_toolchains` | External upstream/provider |
-| SW-039 | jq | CLI | CI-07 | C | C | C | C | C | C | P14–P17 | `inventory` | External upstream/provider |
-| SW-040 | OpenSSH | CLI/service | CI-07 | C | C | C | C | C | D | P13–P17 / SOV-04 | `host_key`, `mesh_ssh` | External upstream/provider |
-| SW-041 | Tailscale | Mesh client | CI-07 | C | C | C | C | C | D | P13–P18 / SOV-04 | `mesh_enrollment`, `mesh_desktop`, `mesh_node_admission`, `mesh_ssh` | External upstream/provider |
-| SW-042 | Bitwarden | Vault service/client | CI-07 | C | C | C | C | C | C | P13–P17 | `vault_account`, `vault` | External upstream/provider |
-| SW-043 | rbw | Vault CLI | CI-07 | C | C | C | C | C | C | P13–P17 | `rbw_client`, `vault` | [rbw upstream](https://github.com/doy/rbw) |
-| SW-044 | pinentry | Credential UI | CI-07 | C | C | C | C | C | C | P13–P17 | `rbw_client` | External upstream/provider |
-| SW-045 | systemd | Service manager | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-05 | `server_base` | External upstream/provider |
-| SW-046 | launchd | Service manager | CI-07 | C | C | C | C | C | C | P14–P17 | `base_local` | External upstream/provider |
-| SW-047 | Docker | Container runtime | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-05 | `server_base` | External upstream/provider |
-| SW-048 | Podman | Container runtime | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-05 | `server_base` | External upstream/provider |
-| SW-049 | cloudflared | Tunnel CLI/service | CI-07 | C | C | C | C | C | C | P13–P18 / SOV-04 | `cloudflare_tools`, `cloudflare_verify` | External upstream/provider |
-| SW-050 | Cloudflare Wrangler | CLI candidate | CI-07 | U | U | U | U | U | U | P13–P18 | `cloudflare_tools` | External upstream/provider |
-| SW-051 | OVHcloud | External provider | CI-07 | C | C | C | C | C | D | P13–P14 / SOV-02–04 | `cloud_account`, `server_select` | External upstream/provider |
+| SW-030 | Git | CLI | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-07 | `git_tools` | Third-party upstream / provider — exact source or version unpinned |
+| SW-031 | GitHub CLI (gh) | CLI | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-07 | `git_tools`, `github_owner` | Third-party upstream / provider — exact source or version unpinned |
+| SW-032 | curl | CLI | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-07 | `base_local`, `server_base` | Third-party upstream / provider — exact source or version unpinned |
+| SW-033 | Python 3 | Runtime | CI-07 | C | C | C | C | C | C | P14–P17 | `base_local`, `server_base` | Third-party upstream / provider — exact source or version unpinned |
+| SW-034 | Node.js | Runtime | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-08 | `base_local`, `pi`, `server_toolchains` | Third-party upstream / provider — exact source or version unpinned |
+| SW-035 | npm | Package manager | CI-07 | C | C | C | C | C | C | P14–P17 | `base_local`, `server_toolchains` | Third-party upstream / provider — exact source or version unpinned |
+| SW-036 | Go toolchain | Compiler | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-06 | `server_toolchains` | Third-party upstream / provider — exact source or version unpinned |
+| SW-037 | Rust compiler | Compiler | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-09 | `server_toolchains` | Third-party upstream / provider — exact source or version unpinned |
+| SW-038 | Cargo | Package manager | CI-07 | C | C | C | C | C | C | P14–P17 / PRO-09 | `server_toolchains` | Third-party upstream / provider — exact source or version unpinned |
+| SW-039 | jq | CLI | CI-07 | C | C | C | C | C | C | P14–P17 | `inventory` | Third-party upstream / provider — exact source or version unpinned |
+| SW-040 | OpenSSH | CLI/service | CI-07 | C | C | C | C | C | D | P13–P17 / SOV-04 | `host_key`, `mesh_ssh` | Third-party upstream / provider — exact source or version unpinned |
+| SW-041 | Tailscale | Mesh client | CI-07 | C | C | C | C | C | D | P13–P18 / SOV-04 | `mesh_enrollment`, `mesh_desktop`, `mesh_node_admission`, `mesh_ssh` | Third-party upstream / provider — exact source or version unpinned |
+| SW-042 | Bitwarden | Vault service/client | CI-07 | C | C | C | C | C | C | P13–P17 | `vault_account`, `vault` | Third-party upstream / provider — exact source or version unpinned |
+| SW-043 | rbw | Vault CLI | CI-07 | C | C | C | C | C | C | P13–P17 | `rbw_client`, `vault` | [doy/rbw](https://github.com/doy/rbw) — Third-party upstream |
+| SW-044 | pinentry | Credential UI | CI-07 | C | C | C | C | C | C | P13–P17 | `rbw_client` | Third-party upstream / provider — exact source or version unpinned |
+| SW-045 | systemd | Service manager | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-05 | `server_base` | Third-party upstream / provider — exact source or version unpinned |
+| SW-046 | launchd | Service manager | CI-07 | C | C | C | C | C | C | P14–P17 | `base_local` | Third-party upstream / provider — exact source or version unpinned |
+| SW-047 | Docker | Container runtime | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-05 | `server_base` | Third-party upstream / provider — exact source or version unpinned |
+| SW-048 | Podman | Container runtime | CI-07 | C | C | C | C | C | C | P14–P17 / SOV-05 | `server_base` | Third-party upstream / provider — exact source or version unpinned |
+| SW-049 | cloudflared | Tunnel CLI/service | CI-07 | C | C | C | C | C | C | P13–P18 / SOV-04 | `cloudflare_tools`, `cloudflare_verify` | Third-party upstream / provider — exact source or version unpinned |
+| SW-050 | Cloudflare Wrangler | CLI candidate | CI-07 | U | U | U | U | U | U | P13–P18 | `cloudflare_tools` | Third-party upstream / provider — exact source or version unpinned |
+| SW-051 | OVHcloud | External provider | CI-07 | C | C | C | C | C | D | P13–P14 / SOV-02–04 | `cloud_account`, `server_select` | Third-party upstream / provider — exact source or version unpinned |
 
 ### C. Pi, Focusa and UIAI Engine (28 rows)
 
-| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source owner |
+| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source repository / ownership / visibility |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SW-060 | Pi coding agent | Agent runtime | CI-08 | B | F | F | F | F | F | PRO-08 | `pi`, `pi_model` | [Pi upstream](https://github.com/earendil-works/pi) |
-| SW-061 | Focusa Pi bridge | Pi extension | CI-11 | B | F | F | F | F | F | PRO-09–10 | `focusa`, `pi_rpc_attach`, `focusa_setup_bind` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-062 | Focusa daemon | Rust service | CI-11 | B | F | F | F | F | F | PRO-09 | `focusa`, `focusa_license_verify` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-063 | Focusa CLI | CLI | CI-11 | B | F | F | F | F | F | PRO-09 | `focusa` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-064 | Focusa Core | Rust library | CI-11 | B | F | F | F | F | F | PRO-09–12 | `focusa`, `focusa_project_bind` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-065 | Focusa licensing | Rust library | CI-11 | B | F | F | F | F | F | P11 / PRO-09 | `focusa_license_verify` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-066 | Focusa harness adapters | Rust library | CI-11 | B | F | F | F | F | F | PRO-08–10 | `pi_rpc_attach` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-067 | Focusa session runner | Rust component | CI-11 | C | C | C | C | C | C | PRO-16 / CRW-09–12 | `pi_resume_verify` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-068 | Focusa Terminal UI | Rust client component | CI-11 | C | C | C | C | C | C | PRO-09–10 | `focusa` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-069 | Focusa TUI | Rust client component | CI-11 | C | C | C | C | C | C | PRO-09–10 | `focusa` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-070 | Focusa menubar | Desktop app | CI-11 | C | C | C | C | C | C | PRO-09–10 | `focusa` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-071 | Focusa Awareness | OpenClaw plugin | CI-11 | C | C | C | C | C | C | PRO-10 / CHF-06 | `product_layers` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-072 | Agent Stateful Cognitive Runtime | Rust component | CI-11 | U | U | U | U | U | U | PRO-12 / CHF-08 | `product_layers` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-073 | Cognitive State Projection | Rust component | CI-11 | U | U | U | U | U | U | PRO-12 / CHF-08 | `product_layers` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-074 | Focusa Pi client tool gateway | Rust component | CI-11 | U | U | U | U | U | U | PRO-10–12 | `pi_rpc_attach` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-075 | Focusa Letta adapter | Rust component | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-076 | Focusa A2UI renderer | UI package | CI-11 | U | U | U | U | U | U | P22 | `handoff` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-077 | Focusa Elements | UI package | CI-11 | U | U | U | U | U | U | P22 | `handoff` | [Focusa](https://github.com/Startempire-Wire/focusa) |
-| SW-078 | UIAI Engine | Go browser service | CI-12 | B | F | F | F | F | F | PRO-11–15 | `uiai` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-079 | UIAI CLI (uiai) | CLI | CI-12 | B | F | F | F | F | F | PRO-11 | `uiai` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-080 | UIAI Pi integration | Agent extension | CI-12 | B | F | F | F | F | F | PRO-11–12 | `uiai`, `pi_rpc_attach` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-081 | UIAI OpenClaw adapter | Plugin | CI-12 | C | C | C | C | C | C | PRO-11 / CHF-06 | `uiai`, `product_layers` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-082 | UIAI Cockpit | Desktop app | CI-12 | C | C | C | C | C | C | PRO-11 / P22 | `uiai`, `handoff` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-083 | UIAI browser profile tool | Go CLI | CI-12 | C | C | C | C | C | C | PRO-11 | `uiai` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-084 | UIAI EPWA capture digest | Go CLI | CI-12 | C | C | C | C | C | C | PRO-14–15 | `uiai`, `first_result` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-085 | UIAI EPWA authenticity digest | Go CLI | CI-12 | C | C | C | C | C | C | PRO-14–15 | `uiai`, `first_result` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-086 | UIAI EPWA threat scan | Go CLI | CI-12 | C | C | C | C | C | C | PRO-14–15 | `uiai`, `first_result` | [UIAI Engine](https://github.com/WPUIAI/uiai-engine) |
-| SW-087 | Chromium | Browser executable | CI-12 | C | C | C | C | C | C | PRO-11–15 | `uiai` | External upstream/provider |
+| SW-060 | Pi coding agent | Agent runtime | CI-08 | B | F | F | F | F | F | PRO-08 | `pi`, `pi_model` | [earendil-works/pi](https://github.com/earendil-works/pi) — Third-party upstream |
+| SW-061 | Focusa Pi bridge | Pi extension | CI-11 | B | F | F | F | F | F | PRO-09–10 | `focusa`, `pi_rpc_attach`, `focusa_setup_bind` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-062 | Focusa daemon | Rust service | CI-11 | B | F | F | F | F | F | PRO-09 | `focusa`, `focusa_license_verify` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-063 | Focusa CLI | CLI | CI-11 | B | F | F | F | F | F | PRO-09 | `focusa` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-064 | Focusa Core | Rust library | CI-11 | B | F | F | F | F | F | PRO-09–12 | `focusa`, `focusa_project_bind` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-065 | Focusa licensing | Rust library | CI-11 | B | F | F | F | F | F | P11 / PRO-09 | `focusa_license_verify` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-066 | Focusa harness adapters | Rust library | CI-11 | B | F | F | F | F | F | PRO-08–10 | `pi_rpc_attach` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-067 | Focusa session runner | Rust component | CI-11 | C | C | C | C | C | C | PRO-16 / CRW-09–12 | `pi_resume_verify` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-068 | Focusa Terminal UI | Rust client component | CI-11 | C | C | C | C | C | C | PRO-09–10 | `focusa` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-069 | Focusa TUI | Rust client component | CI-11 | C | C | C | C | C | C | PRO-09–10 | `focusa` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-070 | Focusa menubar | Desktop app | CI-11 | C | C | C | C | C | C | PRO-09–10 | `focusa` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-071 | Focusa Awareness | OpenClaw plugin | CI-11 | C | C | C | C | C | C | PRO-10 / CHF-06 | `product_layers` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-072 | Agent Stateful Cognitive Runtime | Rust component | CI-11 | U | U | U | U | U | U | PRO-12 / CHF-08 | `product_layers` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-073 | Cognitive State Projection | Rust component | CI-11 | U | U | U | U | U | U | PRO-12 / CHF-08 | `product_layers` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-074 | Focusa Pi client tool gateway | Rust component | CI-11 | U | U | U | U | U | U | PRO-10–12 | `pi_rpc_attach` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-075 | Focusa Letta adapter | Rust component | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-076 | Focusa A2UI renderer | UI package | CI-11 | U | U | U | U | U | U | P22 | `handoff` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-077 | Focusa Elements | UI package | CI-11 | U | U | U | U | U | U | P22 | `handoff` | [Startempire-Wire/focusa](https://github.com/Startempire-Wire/focusa) — **First-party / Public** |
+| SW-078 | UIAI Engine | Go browser service | CI-12 | B | F | F | F | F | F | PRO-11–15 | `uiai` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-079 | UIAI CLI (uiai) | CLI | CI-12 | B | F | F | F | F | F | PRO-11 | `uiai` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-080 | UIAI Pi integration | Agent extension | CI-12 | B | F | F | F | F | F | PRO-11–12 | `uiai`, `pi_rpc_attach` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-081 | UIAI OpenClaw adapter | Plugin | CI-12 | C | C | C | C | C | C | PRO-11 / CHF-06 | `uiai`, `product_layers` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-082 | UIAI Cockpit | Desktop app | CI-12 | C | C | C | C | C | C | PRO-11 / P22 | `uiai`, `handoff` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-083 | UIAI browser profile tool | Go CLI | CI-12 | C | C | C | C | C | C | PRO-11 | `uiai` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-084 | UIAI EPWA capture digest | Go CLI | CI-12 | C | C | C | C | C | C | PRO-14–15 | `uiai`, `first_result` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-085 | UIAI EPWA authenticity digest | Go CLI | CI-12 | C | C | C | C | C | C | PRO-14–15 | `uiai`, `first_result` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-086 | UIAI EPWA threat scan | Go CLI | CI-12 | C | C | C | C | C | C | PRO-14–15 | `uiai`, `first_result` | [WPUIAI/uiai-engine](https://github.com/WPUIAI/uiai-engine) — **First-party / Public** |
+| SW-087 | Chromium | Browser executable | CI-12 | C | C | C | C | C | C | PRO-11–15 | `uiai` | Third-party upstream / provider — exact source or version unpinned |
 
 ### D. Core, runtime and knowledge/memory APIs (26 rows)
 
-| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source owner |
+| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source repository / ownership / visibility |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SW-100 | Wirebot Core API | Go service | CI-09 | B | F | F | F | F | F | P18 / CHF-06 | `runtime_ready`, `api_proof` | Wirebot Core |
-| SW-101 | Context Core | Go service | CI-10 | B | B | B | B | F | F | PRO-12 / CHF-08 / SOV-08 | `product_layers`, `api_proof` | Wirebot Core |
-| SW-102 | Wirebot Memory Sync | Go service | CI-14 | C | C | C | C | C | C | PRO-16 / CHF-08 / SOV-11 | `product_layers` | Wirebot Core |
-| SW-103 | Wirebot CLI (wb) | Go CLI | CI-09 | C | C | C | C | C | C | P14–P18 | `customer_tools_path` | Wirebot Core |
-| SW-104 | Wirebot CLI (wbt) | Go CLI | CI-09 | C | C | C | C | C | C | P14–P18 | `customer_tools_path` | Wirebot Core |
-| SW-105 | Wirebot authority CLI | CLI | CI-09 | C | C | C | C | C | C | P11 / P18 | `api_policy`, `api_proof` | Unresolved local/source owner |
-| SW-106 | Wirebot Core expression bundle | Release package | CI-09 | B | F | F | F | F | F | P15–P17 | `release`, `entitlement` | Protected workspace |
-| SW-107 | OpenClaw Gateway | Agent service | CI-13 | C | X | C | C | F | F | CHF-03–07 | `openclaw_install`, `openclaw_ready` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-108 | OpenClaw CLI | CLI | CI-13 | C | X | C | C | F | F | CHF-03–07 | `openclaw_install` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-109 | OpenClaw native scheduler | Runtime module | CI-17 | C | X | C | C | F | F | TMP-08–15 / CHF-09 | `expression_proof` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-110 | Wirebot Memory Bridge | Plugin | CI-14 | X | X | X | X | C | C | CHF-08 | `product_layers` | Wirebot Core |
-| SW-111 | Mem0 API | Python service | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | External upstream/provider |
-| SW-112 | Wirebot Mem0 plugin | Plugin | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | Wirebot Core |
-| SW-113 | Letta API | Python service | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | External upstream/provider |
-| SW-114 | Letta relay | Relay service | CI-15 | U | U | U | U | U | U | CHF-08 / SOV-11 | `product_layers` | Unresolved local/source owner |
-| SW-115 | Local embedding adapter | Python API | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | Unresolved local/source owner |
-| SW-116 | Embedding compatibility proxy | Python API | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | Unresolved local/source owner |
-| SW-117 | Decision advisory API | Python API | CI-28 | C | C | C | C | C | C | CHF-06–10 / SOV-08 | `product_layers` | Unresolved local/source owner |
-| SW-118 | Agent KB API | Go service | CI-24 | C | C | C | C | C | D | SOV-09 | `product_layers`, `api_proof` | Unresolved local/source owner |
-| SW-119 | Agent Wiki / Wiki.js | Knowledge app | CI-24 | C | C | C | C | C | C | SOV-09 | `product_layers` | External upstream/provider |
-| SW-120 | Agent Wiki GraphQL API | API surface | CI-24 | C | C | C | C | C | C | SOV-09 | `api_proof` | Unresolved local/source owner |
-| SW-121 | Wirebot Wiki CLI (wbwiki) | CLI | CI-24 | C | C | C | C | C | C | SOV-09 | `customer_tools_path` | Wiki CLI |
-| SW-122 | Wirebot Platform State | Source/data repository | CI-16 | C | C | C | C | C | C | PRO-12 / CHF-08 | `workspace_inventory` | Platform State |
-| SW-123 | Wirebot Workspace Sync | Plugin | CI-14 | X | X | X | X | C | C | CHF-08 / SOV-11 | `product_layers` | Wirebot Core |
-| SW-124 | Kuzu | Legacy database | CI-15 | X | X | X | X | X | X | SOV-11 | `migration` | External upstream/provider |
-| SW-125 | LanceDB | Legacy database | CI-15 | X | X | X | X | X | X | SOV-11 | `migration` | External upstream/provider |
+| SW-100 | Wirebot Core API | Go service | CI-09 | B | F | F | F | F | F | P18 / CHF-06 | `runtime_ready`, `api_proof` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-101 | Context Core | Go service | CI-10 | B | B | B | B | F | F | PRO-12 / CHF-08 / SOV-08 | `product_layers`, `api_proof` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-102 | Wirebot Memory Sync | Go service | CI-14 | C | C | C | C | C | C | PRO-16 / CHF-08 / SOV-11 | `product_layers` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-103 | Wirebot CLI (wb) | Go CLI | CI-09 | C | C | C | C | C | C | P14–P18 | `customer_tools_path` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-104 | Wirebot CLI (wbt) | Go CLI | CI-09 | C | C | C | C | C | C | P14–P18 | `customer_tools_path` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-105 | Wirebot authority CLI | CLI | CI-09 | C | C | C | C | C | C | P11 / P18 | `api_policy`, `api_proof` | Source owner / repository unresolved — no verified source link |
+| SW-106 | Wirebot Core expression bundle | Release package | CI-09 | B | F | F | F | F | F | P15–P17 | `release`, `entitlement` | [verioussmith/wirebot-workspace](https://github.com/verioussmith/wirebot-workspace) — **First-party / Private** (restricted access) |
+| SW-107 | OpenClaw Gateway | Agent service | CI-13 | C | X | C | C | F | F | CHF-03–07 | `openclaw_install`, `openclaw_ready` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-108 | OpenClaw CLI | CLI | CI-13 | C | X | C | C | F | F | CHF-03–07 | `openclaw_install` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-109 | OpenClaw native scheduler | Runtime module | CI-17 | C | X | C | C | F | F | TMP-08–15 / CHF-09 | `expression_proof` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-110 | Wirebot Memory Bridge | Plugin | CI-14 | X | X | X | X | C | C | CHF-08 | `product_layers` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-111 | Mem0 API | Python service | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | Third-party upstream / provider — exact source or version unpinned |
+| SW-112 | Wirebot Mem0 plugin | Plugin | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-113 | Letta API | Python service | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | Third-party upstream / provider — exact source or version unpinned |
+| SW-114 | Letta relay | Relay service | CI-15 | U | U | U | U | U | U | CHF-08 / SOV-11 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-115 | Local embedding adapter | Python API | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-116 | Embedding compatibility proxy | Python API | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-117 | Decision advisory API | Python API | CI-28 | C | C | C | C | C | C | CHF-06–10 / SOV-08 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-118 | Agent KB API | Go service | CI-24 | C | C | C | C | C | D | SOV-09 | `product_layers`, `api_proof` | [Startempire-Wire/agent-kb](https://github.com/Startempire-Wire/agent-kb) — reported module source; repository inaccessible, ownership/visibility unverified |
+| SW-119 | Agent Wiki / Wiki.js | Knowledge app | CI-24 | C | C | C | C | C | C | SOV-09 | `product_layers` | Third-party upstream / provider — exact source or version unpinned |
+| SW-120 | Agent Wiki GraphQL API | API surface | CI-24 | C | C | C | C | C | C | SOV-09 | `api_proof` | Source owner / repository unresolved — no verified source link |
+| SW-121 | Wirebot Wiki CLI (wbwiki) | CLI | CI-24 | C | C | C | C | C | C | SOV-09 | `customer_tools_path` | [verioussmith/wirebot-wiki-cli](https://github.com/verioussmith/wirebot-wiki-cli) — **First-party / Private** (restricted access) |
+| SW-122 | Wirebot Platform State | Source/data repository | CI-16 | C | C | C | C | C | C | PRO-12 / CHF-08 | `workspace_inventory` | [Startempire-Wire/wirebot-platform-state](https://github.com/Startempire-Wire/wirebot-platform-state) — **First-party / Private** (restricted access) |
+| SW-123 | Wirebot Workspace Sync | Plugin | CI-14 | X | X | X | X | C | C | CHF-08 / SOV-11 | `product_layers` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-124 | Kuzu | Legacy database | CI-15 | X | X | X | X | X | X | SOV-11 | `migration` | Third-party upstream / provider — exact source or version unpinned |
+| SW-125 | LanceDB | Legacy database | CI-15 | X | X | X | X | X | X | SOV-11 | `migration` | Third-party upstream / provider — exact source or version unpinned |
 
 ### E. Workflows, workforce, routing and host safeguards (26 rows)
 
-| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source owner |
+| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source repository / ownership / visibility |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SW-140 | SOVOS Routine Compiler | Contract/component | CI-17 | B | X | F | F | F | F | TMP-02–07 | `expression_proof` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-141 | SOVOS Routine Template Library | Data pack | CI-17 | B | X | F | F | F | F | TMP-02–04 | `expression_proof` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-142 | SOVOS Routine Packs | Data pack | CI-17 | B | X | F | F | F | F | TMP-02–04 | `expression_proof` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-143 | Wirebot Workforce Composer | Contract/component | CI-19 | X | X | X | F | F | F | CRW-02–08 | `expression_proof` | Wirebot Core |
-| SW-144 | Focusa Workforce Extension | Extension | CI-20 | X | X | X | C | C | C | CRW-05–13 | `expression_proof` | [Focusa Workforce Extension](https://github.com/Startempire-Wire/Focusa-Workforce-Extension) |
-| SW-145 | Wirebot Work Queue | Plugin | CI-19 | X | X | X | F | F | F | CRW-07–12 | `expression_proof` | Wirebot Core |
-| SW-146 | Flow Mesh API | Go service | CI-21 | X | X | C | B | B | D | CRW-09–15 / SOV-10 | `product_layers`, `api_proof` | Flow Mesh |
-| SW-147 | Flow Mesh CLI (mesh) | Go CLI | CI-21 | X | X | C | B | B | D | CRW-09–15 / SOV-10 | `customer_tools_path` | Flow Mesh |
-| SW-148 | Flow Mesh Identity API | Node API | CI-21 | X | X | C | C | C | C | CRW-09–15 / SOV-10 | `product_layers` | Flow Mesh |
-| SW-149 | Better Auth | Identity library | CI-21 | X | X | C | C | C | C | CRW-09–15 / SOV-10 | `product_layers` | External upstream/provider |
-| SW-150 | Beads | Task CLI/store | CI-21 | C | C | C | C | C | C | CRW-09–15 / SOV-10 | `workspace_inventory` | External upstream/provider |
-| SW-151 | WorkRouter | Routing API | CI-22 | X | X | X | C | C | C | CRW-07–13 / SOV-10 | `product_layers`, `api_proof` | WorkRouter |
-| SW-152 | PostgreSQL | Database service | CI-22 | X | X | X | C | C | C | CRW-07–13 / SOV-05 | `server_backup` | External upstream/provider |
-| SW-153 | Crabbox | Compute adapter | CI-22 | X | X | X | C | C | C | CRW-07–13 | `expression_proof` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-154 | Wirebot Sensors | Plugin | CI-18 | C | X | F | F | F | F | TMP-08–15 / SOV-12 | `expression_proof` | Wirebot Core |
-| SW-155 | Guard host-control | Plugin | CI-25 | C | C | C | C | C | C | TMP-10 / SOV-12 | `product_layers` | Unresolved local/source owner |
-| SW-156 | Autonomy Guard Python SDK | SDK | CI-25 | C | C | C | C | C | D | TMP-10 / SOV-12 | `product_layers` | Autonomy Guard |
-| SW-157 | Autonomy Guard JavaScript client | SDK | CI-25 | C | C | C | C | C | D | TMP-10 / SOV-12 | `product_layers` | Autonomy Guard |
-| SW-158 | Autonomy Guard collector | API candidate | CI-25 | C | C | C | C | C | U | TMP-10 / SOV-12 | `product_layers` | Autonomy Guard |
-| SW-159 | Server Guardian | Go daemon/CLI | CI-25 | C | C | C | C | C | D | SOV-12 | `product_layers` | Server Guardian |
-| SW-160 | Master Loop | Architecture contract | CI-16 | X | B | B | B | F | D | TMP-10–15 / CHF-09 / SOV-11 | `expression_proof` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-161 | Portable Memory | Architecture contract | CI-16 | B | B | B | B | F | D | PRO-16 / CHF-08 / SOV-11 | `product_layers` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-162 | Master Observer | Architecture contract | CI-16 | X | X | C | C | F | D | TMP-10 / CHF-09 / SOV-11 | `expression_proof` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-163 | Perpetua | Architecture contract | CI-16 | X | X | C | C | F | D | TMP-10–15 / CHF-09 | `expression_proof` | [SOVOS](https://github.com/Startempire-Wire/agent-driven-life-business-os) |
-| SW-164 | Wirebot Fusion Engine (WFE) | Architecture contract | CI-16 | U | U | U | U | U | U | P18 / CHF-06 | `product_layers` | Wirebot Core |
-| SW-165 | Wirebot expression skill pack | Versioned data pack | CI-09 | B | F | F | F | F | F | PRO-06 / PRO-13 | `product_layers` | Protected workspace |
+| SW-140 | SOVOS Routine Compiler | Contract/component | CI-17 | B | X | F | F | F | F | TMP-02–07 | `expression_proof` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-141 | SOVOS Routine Template Library | Data pack | CI-17 | B | X | F | F | F | F | TMP-02–04 | `expression_proof` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-142 | SOVOS Routine Packs | Data pack | CI-17 | B | X | F | F | F | F | TMP-02–04 | `expression_proof` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-143 | Wirebot Workforce Composer | Contract/component | CI-19 | X | X | X | F | F | F | CRW-02–08 | `expression_proof` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-144 | Focusa Workforce Extension | Extension | CI-20 | X | X | X | C | C | C | CRW-05–13 | `expression_proof` | [Startempire-Wire/Focusa-Workforce-Extension](https://github.com/Startempire-Wire/Focusa-Workforce-Extension) — **First-party / Public** |
+| SW-145 | Wirebot Work Queue | Plugin | CI-19 | X | X | X | F | F | F | CRW-07–12 | `expression_proof` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-146 | Flow Mesh API | Go service | CI-21 | X | X | C | B | B | D | CRW-09–15 / SOV-10 | `product_layers`, `api_proof` | [Startempire-Wire/flow-mesh](https://github.com/Startempire-Wire/flow-mesh) — **First-party / Private** (restricted access) |
+| SW-147 | Flow Mesh CLI (mesh) | Go CLI | CI-21 | X | X | C | B | B | D | CRW-09–15 / SOV-10 | `customer_tools_path` | [Startempire-Wire/flow-mesh](https://github.com/Startempire-Wire/flow-mesh) — **First-party / Private** (restricted access) |
+| SW-148 | Flow Mesh Identity API | Node API | CI-21 | X | X | C | C | C | C | CRW-09–15 / SOV-10 | `product_layers` | [Startempire-Wire/flow-mesh](https://github.com/Startempire-Wire/flow-mesh) — **First-party / Private** (restricted access) |
+| SW-149 | Better Auth | Identity library | CI-21 | X | X | C | C | C | C | CRW-09–15 / SOV-10 | `product_layers` | Third-party upstream / provider — exact source or version unpinned |
+| SW-150 | Beads | Task CLI/store | CI-21 | C | C | C | C | C | C | CRW-09–15 / SOV-10 | `workspace_inventory` | Third-party upstream / provider — exact source or version unpinned |
+| SW-151 | WorkRouter | Routing API | CI-22 | X | X | X | C | C | C | CRW-07–13 / SOV-10 | `product_layers`, `api_proof` | [Startempire-Wire/workrouter.live](https://github.com/Startempire-Wire/workrouter.live) — **First-party / Private** (restricted access) |
+| SW-152 | PostgreSQL | Database service | CI-22 | X | X | X | C | C | C | CRW-07–13 / SOV-05 | `server_backup` | Third-party upstream / provider — exact source or version unpinned |
+| SW-153 | Crabbox | Compute adapter | CI-22 | X | X | X | C | C | C | CRW-07–13 | `expression_proof` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-154 | Wirebot Sensors | Plugin | CI-18 | C | X | F | F | F | F | TMP-08–15 / SOV-12 | `expression_proof` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-155 | Guard host-control | Plugin | CI-25 | C | C | C | C | C | C | TMP-10 / SOV-12 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-156 | Autonomy Guard Python SDK | SDK | CI-25 | C | C | C | C | C | D | TMP-10 / SOV-12 | `product_layers` | [Startempire-Wire/autonomy-guard](https://github.com/Startempire-Wire/autonomy-guard) — **First-party / Private** (restricted access) |
+| SW-157 | Autonomy Guard JavaScript client | SDK | CI-25 | C | C | C | C | C | D | TMP-10 / SOV-12 | `product_layers` | [Startempire-Wire/autonomy-guard](https://github.com/Startempire-Wire/autonomy-guard) — **First-party / Private** (restricted access) |
+| SW-158 | Autonomy Guard collector | API candidate | CI-25 | C | C | C | C | C | U | TMP-10 / SOV-12 | `product_layers` | [Startempire-Wire/autonomy-guard](https://github.com/Startempire-Wire/autonomy-guard) — **First-party / Private** (restricted access) |
+| SW-159 | Server Guardian | Go daemon/CLI | CI-25 | C | C | C | C | C | D | SOV-12 | `product_layers` | [Startempire-Wire/server-guardian](https://github.com/Startempire-Wire/server-guardian) — **First-party / Private** (restricted access) |
+| SW-160 | Master Loop | Architecture contract | CI-16 | X | B | B | B | F | D | TMP-10–15 / CHF-09 / SOV-11 | `expression_proof` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-161 | Portable Memory | Architecture contract | CI-16 | B | B | B | B | F | D | PRO-16 / CHF-08 / SOV-11 | `product_layers` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-162 | Master Observer | Architecture contract | CI-16 | X | X | C | C | F | D | TMP-10 / CHF-09 / SOV-11 | `expression_proof` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-163 | Perpetua | Architecture contract | CI-16 | X | X | C | C | F | D | TMP-10–15 / CHF-09 | `expression_proof` | [Startempire-Wire/agent-driven-life-business-os](https://github.com/Startempire-Wire/agent-driven-life-business-os) — **First-party / Public** |
+| SW-164 | Wirebot Fusion Engine (WFE) | Architecture contract | CI-16 | U | U | U | U | U | U | P18 / CHF-06 | `product_layers` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-165 | Wirebot expression skill pack | Versioned data pack | CI-09 | B | F | F | F | F | F | PRO-06 / PRO-13 | `product_layers` | [verioussmith/wirebot-workspace](https://github.com/verioussmith/wirebot-workspace) — **First-party / Private** (restricted access) |
 
 ### F. Channel, media, external providers and excluded adjacent products (32 rows)
 
-| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source owner |
+| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source repository / ownership / visibility |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SW-180 | Discord | External channel | CI-26 | C | C | C | C | C | C | P18 / CHF-05 | `discord_enrollment`, `discord_verify` | External upstream/provider |
-| SW-181 | OpenClaw Discord adapter | Plugin | CI-26 | C | C | C | C | C | C | P18 / CHF-05 | `discord_bind`, `discord_verify` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-182 | Wirebot Discord Context | Plugin | CI-26 | X | X | X | X | C | C | CHF-05–08 | `product_layers` | Wirebot Core |
-| SW-183 | Wirebot Voice Relay | Transport plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | [Voice Relay](https://github.com/Startempire-Wire/wirebot-voice-relay) |
-| SW-184 | Wirebot Google Meet adapter | Compatibility plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | Unresolved local/source owner |
-| SW-185 | Wirebot Zoom Meetings adapter | Compatibility plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | Unresolved local/source owner |
-| SW-186 | OpenClaw Google Meet | Upstream plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-187 | OpenClaw Zoom Meetings | Upstream plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-188 | Local speech-to-text API | Python API | CI-27 | C | C | C | C | C | C | SOV-13 / CHF-05 | `product_layers` | Unresolved local/source owner |
-| SW-189 | faster-whisper | STT library | CI-27 | C | C | C | C | C | C | SOV-13 / CHF-05 | `product_layers` | External upstream/provider |
-| SW-190 | Wirebot Twilio SMS | Plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | Wirebot Core |
-| SW-191 | Twilio | External API | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | External upstream/provider |
-| SW-192 | ntfy | Notification service | CI-26 | C | C | C | C | C | C | TMP-10 / CHF-05 | `expression_proof` | External upstream/provider |
-| SW-193 | GitHub | External source | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `github_account`, `github_workspace` | External upstream/provider |
-| SW-194 | Gmail API | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | External upstream/provider |
-| SW-195 | Google Calendar API | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | External upstream/provider |
-| SW-196 | Google Drive API | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | External upstream/provider |
-| SW-197 | Google Workspace CLI (gog) | CLI | CI-30 | C | C | C | C | C | C | P18 / SOV-14 | `customer_tools_path` | Unresolved local/source owner |
-| SW-198 | HubSpot CRM | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | External upstream/provider |
-| SW-199 | Cloudflare API | External API | CI-30 | C | C | C | C | C | C | P18 / SOV-14 | `cloudflare_enrollment`, `cloudflare_verify` | External upstream/provider |
-| SW-200 | Asana API | External API | CI-30 | C | C | C | C | C | C | CRW-09–15 / SOV-14 | `first_source_enrollment` | External upstream/provider |
-| SW-201 | Google Tasks API | External API | CI-30 | C | C | C | C | C | C | CRW-09–15 / SOV-14 | `first_source_enrollment` | External upstream/provider |
-| SW-202 | Telegram | External channel | CI-26 | C | C | C | C | C | C | P18 / SOV-13 | `alt_channel` | External upstream/provider |
-| SW-203 | OpenAI | Inference provider | CI-30 | C | C | C | C | C | C | PRO-08 | `openai_auth`, `model_account_openai` | External upstream/provider |
-| SW-204 | OpenRouter | Inference provider | CI-30 | C | C | C | C | C | C | PRO-08 | `openrouter_auth`, `model_account_openrouter` | External upstream/provider |
-| SW-205 | OpenCode Go | Inference provider | CI-30 | C | C | C | C | C | C | PRO-08 | `opencode_go_auth`, `model_account_opencode_go` | External upstream/provider |
-| SW-206 | Startempire Wire Network | Independent app | CI-31 | X | X | X | X | X | X | — | — | [Network](https://github.com/Startempire-Wire/Startempire-Wire-Network) |
-| SW-207 | Ring Leader | WordPress API plugin | CI-31 | X | X | X | X | X | X | — | — | [Ring Leader](https://github.com/Startempire-Wire/Startempire-Wire-Network-Ring-Leader) |
-| SW-208 | Scoreboard | Network API | CI-31 | X | X | X | X | X | X | — | — | Wirebot Core |
-| SW-209 | WINS Portal | Separate app/interface | CI-31 | X | X | X | X | X | X | — | — | Unresolved local/source owner |
-| SW-210 | Draftees | Marketplace contract | CI-31 | X | X | X | X | X | X | — | — | [Network](https://github.com/Startempire-Wire/Startempire-Wire-Network) |
-| SW-211 | Wirebot Quotes API | API service | CI-31 | X | X | X | X | X | X | — | — | Quotes API |
+| SW-180 | Discord | External channel | CI-26 | C | C | C | C | C | C | P18 / CHF-05 | `discord_enrollment`, `discord_verify` | Third-party upstream / provider — exact source or version unpinned |
+| SW-181 | OpenClaw Discord adapter | Plugin | CI-26 | C | C | C | C | C | C | P18 / CHF-05 | `discord_bind`, `discord_verify` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-182 | Wirebot Discord Context | Plugin | CI-26 | X | X | X | X | C | C | CHF-05–08 | `product_layers` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-183 | Wirebot Voice Relay | Transport plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | [Startempire-Wire/wirebot-voice-relay](https://github.com/Startempire-Wire/wirebot-voice-relay) — **First-party / Public** |
+| SW-184 | Wirebot Google Meet adapter | Compatibility plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-185 | Wirebot Zoom Meetings adapter | Compatibility plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-186 | OpenClaw Google Meet | Upstream plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-187 | OpenClaw Zoom Meetings | Upstream plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-188 | Local speech-to-text API | Python API | CI-27 | C | C | C | C | C | C | SOV-13 / CHF-05 | `product_layers` | Source owner / repository unresolved — no verified source link |
+| SW-189 | faster-whisper | STT library | CI-27 | C | C | C | C | C | C | SOV-13 / CHF-05 | `product_layers` | Third-party upstream / provider — exact source or version unpinned |
+| SW-190 | Wirebot Twilio SMS | Plugin | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-191 | Twilio | External API | CI-27 | X | X | X | X | C | C | SOV-13 / CHF-05 | `product_layers` | Third-party upstream / provider — exact source or version unpinned |
+| SW-192 | ntfy | Notification service | CI-26 | C | C | C | C | C | C | TMP-10 / CHF-05 | `expression_proof` | Third-party upstream / provider — exact source or version unpinned |
+| SW-193 | GitHub | External source | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `github_account`, `github_workspace` | Third-party upstream / provider — exact source or version unpinned |
+| SW-194 | Gmail API | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | Third-party upstream / provider — exact source or version unpinned |
+| SW-195 | Google Calendar API | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | Third-party upstream / provider — exact source or version unpinned |
+| SW-196 | Google Drive API | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | Third-party upstream / provider — exact source or version unpinned |
+| SW-197 | Google Workspace CLI (gog) | CLI | CI-30 | C | C | C | C | C | C | P18 / SOV-14 | `customer_tools_path` | Source owner / repository unresolved — no verified source link |
+| SW-198 | HubSpot CRM | External API | CI-30 | B | C | C | C | C | C | P18 / SOV-14 | `first_source_enrollment` | Third-party upstream / provider — exact source or version unpinned |
+| SW-199 | Cloudflare API | External API | CI-30 | C | C | C | C | C | C | P18 / SOV-14 | `cloudflare_enrollment`, `cloudflare_verify` | Third-party upstream / provider — exact source or version unpinned |
+| SW-200 | Asana API | External API | CI-30 | C | C | C | C | C | C | CRW-09–15 / SOV-14 | `first_source_enrollment` | Third-party upstream / provider — exact source or version unpinned |
+| SW-201 | Google Tasks API | External API | CI-30 | C | C | C | C | C | C | CRW-09–15 / SOV-14 | `first_source_enrollment` | Third-party upstream / provider — exact source or version unpinned |
+| SW-202 | Telegram | External channel | CI-26 | C | C | C | C | C | C | P18 / SOV-13 | `alt_channel` | Third-party upstream / provider — exact source or version unpinned |
+| SW-203 | OpenAI | Inference provider | CI-30 | C | C | C | C | C | C | PRO-08 | `openai_auth`, `model_account_openai` | Third-party upstream / provider — exact source or version unpinned |
+| SW-204 | OpenRouter | Inference provider | CI-30 | C | C | C | C | C | C | PRO-08 | `openrouter_auth`, `model_account_openrouter` | Third-party upstream / provider — exact source or version unpinned |
+| SW-205 | OpenCode Go | Inference provider | CI-30 | C | C | C | C | C | C | PRO-08 | `opencode_go_auth`, `model_account_opencode_go` | Third-party upstream / provider — exact source or version unpinned |
+| SW-206 | Startempire Wire Network | Independent app | CI-31 | X | X | X | X | X | X | — | — | [Startempire-Wire/Startempire-Wire-Network](https://github.com/Startempire-Wire/Startempire-Wire-Network) — **First-party / Public** |
+| SW-207 | Ring Leader | WordPress API plugin | CI-31 | X | X | X | X | X | X | — | — | [Startempire-Wire/Startempire-Wire-Network-Ring-Leader](https://github.com/Startempire-Wire/Startempire-Wire-Network-Ring-Leader) — **First-party / Public** |
+| SW-208 | Scoreboard | Network API | CI-31 | X | X | X | X | X | X | — | — | [Startempire-Wire/wirebot-core](https://github.com/Startempire-Wire/wirebot-core) — **First-party / Private** (restricted access) |
+| SW-209 | WINS Portal | Separate app/interface | CI-31 | X | X | X | X | X | X | — | — | Source owner / repository unresolved — no verified source link |
+| SW-210 | Draftees | Marketplace contract | CI-31 | X | X | X | X | X | X | — | — | [Startempire-Wire/Startempire-Wire-Network](https://github.com/Startempire-Wire/Startempire-Wire-Network) — **First-party / Public** |
+| SW-211 | Wirebot Quotes API | API service | CI-31 | X | X | X | X | X | X | — | — | [verioussmith/wirebot-quotes-api](https://github.com/verioussmith/wirebot-quotes-api) — **First-party / Private** (restricted access) |
 
 ### G. Individual OpenClaw registry adapter candidates (35 rows)
 
-| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source owner |
+| ID | Software / artifact | Type | CI | One | P | T | C | H | S | Original step(s) | Setup operation ID(s) | Source repository / ownership / visibility |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SW-240 | OpenClaw registry: browser | Plugin candidate | CI-12 | C | C | C | C | C | C | PRO-11 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-241 | OpenClaw registry: memory-core | Plugin candidate | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-242 | OpenClaw registry: github | Plugin candidate | CI-30 | C | C | C | C | C | C | P18 / SOV-14 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-243 | OpenClaw registry: llm-task | Plugin candidate | CI-17 | C | X | C | C | C | C | TMP-06–11 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-244 | OpenClaw registry: azure-speech | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-245 | OpenClaw registry: deepgram | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-246 | OpenClaw registry: elevenlabs | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-247 | OpenClaw registry: senseaudio | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-248 | OpenClaw registry: tts-local-cli | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-249 | OpenClaw registry: alibaba | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-250 | OpenClaw registry: anthropic | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-251 | OpenClaw registry: clawrouter | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-252 | OpenClaw registry: cloudflare | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-253 | OpenClaw registry: codex | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-254 | OpenClaw registry: copilot-proxy | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-255 | OpenClaw registry: fal | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-256 | OpenClaw registry: github-copilot | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-257 | OpenClaw registry: google | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-258 | OpenClaw registry: huggingface | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-259 | OpenClaw registry: kie | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-260 | OpenClaw registry: lmstudio | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-261 | OpenClaw registry: meta | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-262 | OpenClaw registry: microsoft | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-263 | OpenClaw registry: microsoft-foundry | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-264 | OpenClaw registry: minimax | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-265 | OpenClaw registry: nvidia | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-266 | OpenClaw registry: ollama | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-267 | OpenClaw registry: openai | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-268 | OpenClaw registry: opencode-go | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-269 | OpenClaw registry: openrouter | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-270 | OpenClaw registry: runway | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-271 | OpenClaw registry: sglang | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-272 | OpenClaw registry: together | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-273 | OpenClaw registry: vllm | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
-| SW-274 | OpenClaw registry: xai | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream/registry](https://docs.openclaw.ai/gateway/protocol) |
+| SW-240 | OpenClaw registry: browser | Plugin candidate | CI-12 | C | C | C | C | C | C | PRO-11 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-241 | OpenClaw registry: memory-core | Plugin candidate | CI-15 | C | C | C | C | C | C | CHF-08 / SOV-11 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-242 | OpenClaw registry: github | Plugin candidate | CI-30 | C | C | C | C | C | C | P18 / SOV-14 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-243 | OpenClaw registry: llm-task | Plugin candidate | CI-17 | C | X | C | C | C | C | TMP-06–11 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-244 | OpenClaw registry: azure-speech | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-245 | OpenClaw registry: deepgram | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-246 | OpenClaw registry: elevenlabs | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-247 | OpenClaw registry: senseaudio | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-248 | OpenClaw registry: tts-local-cli | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-249 | OpenClaw registry: alibaba | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-250 | OpenClaw registry: anthropic | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-251 | OpenClaw registry: clawrouter | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-252 | OpenClaw registry: cloudflare | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-253 | OpenClaw registry: codex | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-254 | OpenClaw registry: copilot-proxy | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-255 | OpenClaw registry: fal | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-256 | OpenClaw registry: github-copilot | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-257 | OpenClaw registry: google | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-258 | OpenClaw registry: huggingface | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-259 | OpenClaw registry: kie | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-260 | OpenClaw registry: lmstudio | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-261 | OpenClaw registry: meta | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-262 | OpenClaw registry: microsoft | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-263 | OpenClaw registry: microsoft-foundry | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-264 | OpenClaw registry: minimax | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-265 | OpenClaw registry: nvidia | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-266 | OpenClaw registry: ollama | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-267 | OpenClaw registry: openai | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-268 | OpenClaw registry: opencode-go | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-269 | OpenClaw registry: openrouter | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-270 | OpenClaw registry: runway | Plugin candidate | CI-27 | C | C | C | C | C | C | CHF-05 / SOV-13 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-271 | OpenClaw registry: sglang | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-272 | OpenClaw registry: together | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-273 | OpenClaw registry: vllm | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
+| SW-274 | OpenClaw registry: xai | Plugin candidate | CI-30 | C | C | C | C | C | C | PRO-08 / CHF-06 | `product_layers` | [OpenClaw upstream](https://docs.openclaw.ai/gateway/protocol) — Third-party runtime/adapter registry; exact artifact as applicable |
 
 ### Completeness and acceptance rule
 
@@ -268,7 +276,7 @@ Known limits of this pass: prior prototype plugin registry recorded 45 loaded an
 
 ## Component and application coverage index (capability rollups only)
 
-This is a **logical, source-grounded reconciliation index** keyed to the existing WB/OC rows and installer gates. It complements, does not replace, the [package BOM](16-wirebot-five-expression-package-bill-of-materials.md) and proposed [inclusion/service manifest](https://github.com/Startempire-Wire/agent-driven-life-business-os/pull/48). One column is separate because its restricted template is not inherited by the five Expressions. Each row must acquire an exact source/artifact, visibility, owner and evidence reference in the restricted companion. Public source URLs are included where already public; private owners remain logical labels here. Unknowns do not authorize inclusion.
+This is a **logical, source-grounded reconciliation index** keyed to the existing WB/OC rows and installer gates. It complements, does not replace, the [package BOM](16-wirebot-five-expression-package-bill-of-materials.md) and proposed [inclusion/service manifest](https://github.com/Startempire-Wire/agent-driven-life-business-os/pull/48). One column is separate because its restricted template is not inherited by the five Expressions. The granular SW register above is the complete public source-owner index, including exact private repository names/links with explicit visibility labels. The restricted companion retains deployment-specific evidence for the same IDs. Unknowns do not authorize inclusion.
 
 Legend: **F** = logical foundation/required boundary; **B** = bounded scope or mission only; **C** = conditional/selected/independent grant; **H** = host or delivery surface, not inherited agent entitlement; **D** = contracted Sovereign profile; **L** = later voluntary client; **—** = not packaged; **?** = unresolved applicability. For One, all entries are proposed. For all packages, F is an intended contract, not proof of an installed or separately licensed binary. A native physical service may be conditional behind a logical boundary; resolve exact versions and grants in the source-owned manifest.
 
@@ -329,10 +337,11 @@ The public crosswalk is not the executable graph or runtime manifest. Installer 
 ## Revision and maintenance rules
 
 - 2026-11-28 / v0.1.0 — original prototype inventory; all original WB/OC/I rows retained.
+- 2026-11-28 / v0.3.1 — unified public source register: all 22 verified first-party repository identities and links now appear directly on their relevant software rows, with public/private visibility and third-party distinctions. No package scope, prices, installer graph or access permissions changed.
 - 2026-11-28 / v0.3.0 — granular SW register and matching restricted source rows; category rollups no longer count as software line items. All original steps and package boundaries preserved.
 - 2026-11-28 / v0.2.0-review — commercial observations, One proposal, CI component/application coverage index and 111-step reconciliation added; no entitlement, graph, runtime, deployment, checkout or public sales changes authorized.
 - Keep stable IDs; append additions with date, source revision, visibility, owner, applicability, package status, observed state and evidence/explicit exclusion. Changes in source-owned pricing, offers or dependency manifests require dated reconciliation, not copying stale prices or replacing authoritative manifests.
-- Reconcile public and restricted records after each owning release/installer/offer change. A private repo ID belongs only in the restricted companion; never copy raw deployment names, secrets, customer data, private PR URLs or live configuration into this public crosswalk. Escalate unresolved ownership, conflicting applicability, or proposed scope change instead of silently adding/removing a component. Maintain one owning inventory and references, not new duplicate execution systems.
+- Reconcile public and restricted records after each owning release/installer/offer change. Publish exact public and private repository names/links directly on the appropriate SW rows, with current visibility and an explicit restricted-access label for private repositories. Never copy raw deployment names, secrets, customer data, private PR URLs or live configuration into this public crosswalk. Escalate unresolved ownership, conflicting applicability, or proposed scope change instead of silently adding/removing a component. Maintain one owning inventory and references, not new duplicate execution systems.
 
 ## Matrix by first eligible expression
 
@@ -396,4 +405,4 @@ Before using a row as an installer input, run the applicable checks for **clean,
 - Existing SOVOS sources: [routine compiler and template library](../../SOVOS_ROUTINE_COMPILER_AND_TEMPLATE_LIBRARY.md) (routine contracts and templates); [Master Loop alarm design](../03-sovos-master-loop-alarm-and-simulation-design.md) (alarm semantics and design). Neither is a record of what the prototype actually runs.
 - Public component sources: [Focusa Pi awareness inventory](https://github.com/Startempire-Wire/focusa/blob/main/docs/current/PI_PLUGIN_AWARENESS_HANDOFF_INVENTORY_2026-06-15.md) (historical subsystem inventory); [UIAI Engine API exposure inventory](https://github.com/WPUIAI/uiai-engine/blob/main/docs/AGENT_NON_BROWSER_API_EXPOSURE_INVENTORY.md) (subsystem surface); [Focusa Workforce](https://github.com/Startempire-Wire/Focusa-Workforce-Extension) (optional governed worker interface); [Wirebot Voice Relay](https://github.com/Startempire-Wire/wirebot-voice-relay) (optional voice transport). Component owners retain their inventories. Do not copy their tables here.
 - Proposed installer follow-through: [expression-aware preflight](https://github.com/Startempire-Wire/agent-driven-life-business-os/pull/45) and [inclusion matrix/service install manifest](https://github.com/Startempire-Wire/agent-driven-life-business-os/pull/48). These proposals are not runtime or onboarding proof.
-- Restricted component owners link back to these row IDs from their own repositories. Keep private repository names and deployment evidence in the restricted inventory only.
+- Public and private component owners link back to these row IDs from their own repositories. Exact repository names and links belong in the public SW register; keep deployment-specific evidence in the restricted companion only.
