@@ -67,6 +67,7 @@ Use these as a connected set, not competing plans:
 - [`agent-os-golden-path/12-full-surface-business-discovery-audit-and-workforce-inference.md`](agent-os-golden-path/12-full-surface-business-discovery-audit-and-workforce-inference.md) — discovery/audit procedure.
 - [`agent-os-golden-path/13-portfolio-business-compiler-routine-analytics-and-leverage-progression.md`](agent-os-golden-path/13-portfolio-business-compiler-routine-analytics-and-leverage-progression.md) — compiler/analytics target.
 - [`agent-os-golden-path/14-routine-compiler-runtime-closure-plan.md`](agent-os-golden-path/14-routine-compiler-runtime-closure-plan.md) — exact runtime closure plan; `SAG-10` / `SAG-18` remain open until proven.
+- [Wirebot prototype runtime BOM](agent-os-golden-path/wirebot-prototype-runtime-bom.md) — observed capability crosswalk from Proto through Sovereign, installer and onboarding checks, and the boundary between inherited contracts and live configuration.
 
 ## Environment evaluation and agent activation handoff
 

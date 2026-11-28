@@ -5,6 +5,8 @@
 **Models:** Proto → Tempo → Crew → Chief → Sovereign  
 **Status:** Detailed installer contract; implementation and commercial entitlement proof remain required.
 
+For live prototype capabilities and the evidence needed to map them to this document, see the [Wirebot prototype runtime BOM](wirebot-prototype-runtime-bom.md). It does not replace this document or authorize installation.
+
 ## 1. Invariants for every expression
 
 Every expression receives identity, owner/tenant binding, authority boundaries, evidence discipline, Operator World Model compatibility, conceptual-spatial reasoning, Focusa and UIAI connection checks, correction handling, privacy controls, recovery metadata, and one verified first-value task.
