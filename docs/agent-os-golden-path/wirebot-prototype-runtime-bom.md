@@ -33,6 +33,25 @@ For inventory evidence, distinguish **documented → present → loaded/register
 | WB-S01 | API / CLI / alarm | Sovereign, contracted | Dedicated private mesh or local body, instance routing and failsafe | Verify contracted host/account custody, scoped admission, failover and rejection of unintended destinations. A reachable endpoint is not estate qualification. |
 | WB-S02 | Routine / alarm / API / CLI | Sovereign, contracted | Estate-level backup/recovery, retention, portability and export | Prove restore and owner access to usable export across the contracted scope, including fallback without inference. Do not transfer prototype data to the new estate. |
 
+## First-party packages and plugins for OpenClaw
+
+One row per artifact we build or maintain, including source-only and compatibility artifacts. This is a product crosswalk, not a report of which artifacts are loaded, enabled or entitled in any deployment. An upstream adapter with the same plugin ID does not satisfy an in-house artifact row. The restricted evidence holds exact package names, releases, provenance and observed states.
+
+| ID | First applicability | First-party artifact | Kind | Crosswalk | Installer/onboarding check |
+| --- | --- | --- | --- | --- | --- |
+| OC-01 | Proto, compatible adapter | Focusa Awareness | Plugin | WB-P04 | Keep scoped continuity and advisory awareness distinct from admission. |
+| OC-02 | Proto, compatible adapter | UIAI Engine OpenClaw adapter | Plugin | WB-P05 | Verify the registered browser interface; no generic browser substitute. |
+| OC-03 | Tempo, or host control plane | Wirebot Sensors | Plugin | WB-T03 | Qualify signal ownership, no-model checks, and alarm routing. Not a Proto schedule. |
+| OC-04 | Tempo, or host control plane | Guard host-control adapter | Plugin | WB-T02 | Treat administrative controls separately from the scheduler alarms. Do not ship owner access as a default. |
+| OC-05 | Crew | Wirebot Work Queue | Plugin | WB-C01 | Verify explicit worker admission, one writer and accepted effects. |
+| OC-06 | Chief, contextual use | Wirebot Memory Bridge | Plugin | WB-P06 / WB-H02 | Verify context authority and storage boundaries; do not copy live memories. Bounded Proto task state does not imply this bridge. |
+| OC-07 | Chief, conditional | Wirebot Discord Context | Plugin | WB-H02 / WB-H03 | Separate contextual enrichment from the upstream Discord transport. |
+| OC-08 | Chief, conditional | Wirebot Voice Relay | Plugin package | WB-H03 | Verify selected voice transport, consent, and the intended destination. |
+| OC-09 | Chief, compatibility only | Wirebot Google Meet adapter | Plugin package | WB-H03 | Keep the in-house compatibility artifact separate from the upstream meeting adapter. |
+| OC-10 | Chief, compatibility only | Wirebot Zoom Meetings adapter | Plugin package | WB-H03 | Keep the in-house compatibility artifact separate from the upstream meeting adapter. |
+| OC-11 | Chief or contracted Sovereign, conditional | Wirebot Workspace Sync | Plugin | WB-H02 / WB-S02 | Qualify the projection boundary and destination; do not infer activation from the presence of another sync service. |
+| OC-12 | Cross-expression package, after profile selection | Wirebot Core expression bundle | Release package; not a plugin | WB-P01 / I02 | Select the approved composition and version; the release manifest is not installation evidence. |
+
 ## Installer and onboarding checks still to close
 
 | Gap | Owning surface | Evidence that closes it |
