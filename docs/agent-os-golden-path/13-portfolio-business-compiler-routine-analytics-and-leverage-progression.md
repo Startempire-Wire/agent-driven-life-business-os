@@ -227,6 +227,33 @@ Read [Focusa's Workstream-rooted foundation](https://github.com/Startempire-Wire
 
 Keep one exact source-qualified identity and one execution owner per resource/effect, with a primary organizational location where meaningful and additional authorized reference links. Reject containment cycles, ambiguous bindings, duplicate identity, stale references and unauthorized edge disclosure; do not double-count a shared task, outcome or financial contribution in rollups. Domain membership does not confer visibility, task assignment, credentials, authority, scheduler admission, completion or access to another tenant. Preserve the existing native task discovery and portfolio-selection cycle; no mirrored master tasks or new scheduler, daemon, graph store, database, model service or mandatory optional component.
 
+#### Business-root binding and task projections (proposed clarification)
+
+A business with ongoing governed operational work should have an explicit business-level Focusa Project Scope and a verified native task attachment for work actually owned by that scope. Prefer reusing its existing canonical root and Beads attachment (or other supported native task provider). On a new Beads-backed root, the conventional layout is `.focusa-project.json`, `.beads/`, and the business's functional working subpaths. Focusa Project Bootstrap checks for the root's `.beads` directory and Genesis reads the root's `.beads/issues.jsonl` export. Neither discovery nor a marker is proof of authority. Resolve the exact host-qualified root, Workstream/continuity, working subpath, attachment, native task identity, current grant and Workpoint before governed effects. Do not assume every business is a software repository, or initialize Git/Beads merely to make a detector pass. Reuse a qualified non-Git/provider path where supported; otherwise record the actual product gap before proposing a change.
+
+Example for a newly admitted local business-owned scope (illustrative, not a migration plan):
+
+```text
+business-root/
+  .focusa-project.json
+  .beads/                  # native business-owned tasks, if Beads is selected
+  strategy/
+  product/
+  marketing/
+  sales/prospecting/
+  operations/
+  finance/
+  people/
+```
+
+Functional folders can be working subpaths of the business scope; only independently justified governed projects need their own root/marker/task attachment. An existing independently bound product or campaign retains its own native tasks and exact scope, even when logically categorized beneath this business. A business root's task view includes its directly owned tasks plus authorized references to relevant child projects' tasks; a category view filters that same set, and the owner-level portfolio aggregates business and life views without copying records. Scope-qualified IDs and revision/coverage metadata survive every rollup. A business is enduring organizational membership, never an automatically closing Beads parent task.
+
+Flow Mesh, when qualified, projects the incumbent native task sources through its existing project spaces and identity/revision mapping; it does not need a separate engine, ledger, Beads copy, or new task authority per business or category. A business-wide view may join multiple project spaces by authorized portfolio membership; do not reparent cross-project tasks or treat a synthetic aggregate as a native project. Keep any supported bidirectional edit routed to its exact native owner, not a rollup. Native-source fallback remains available under the existing portfolio contract. The business-root rollup is a proposed view requirement, not evidence that the currently installed Flow Mesh already provides it.
+
+Source check: [Focusa directory detection](https://github.com/Startempire-Wire/focusa/blob/main/docs/current/PROJECT_DIRECTORY_DETECTION.md), [Bootstrap discovery](https://github.com/Startempire-Wire/focusa/blob/main/crates/focusa-api/src/routes/project_bootstrap_support.rs), [Genesis Beads discovery](https://github.com/Startempire-Wire/focusa/blob/main/crates/focusa-api/src/routes/project_genesis_support.rs), [Work Rail closure](https://github.com/Startempire-Wire/focusa/blob/main/crates/focusa-api/src/routes/work_rail.rs), [Flow Mesh authority](https://github.com/Startempire-Wire/flow-mesh/blob/master/AGENTS.md), and [Flow Mesh project-space schema](https://github.com/Startempire-Wire/flow-mesh/blob/master/internal/db/migrations/001_initial_schema.sql). The inspected Work Rail Beads closure function specifically requires a canonical Git root with a `.git` directory; Flow Mesh's server project-space model is repository-oriented. Do not claim complete non-Git business-root closure or projection support until exercised. Reconcile the existing native portfolio contracts and live root/attachment/mesh mappings first.
+
+Acceptance: verify root detection, Bootstrap/Genesis or applicable existing-provider binding, exact native task/Workpoint association and authorized readback in a disposable business scope. Test a functional subpath plus an independently bound project, deduplicated category/business/owner projections, native fallback, wrong-scope rejection, and fresh-session continuity. Exercise non-Git and remote binding paths separately or record their precise unsupported route and owning repair. No production changes are authorized by this clarification.
+
 #### Placement default and brownfield reconciliation
 
 Apply the existing [single-server Golden Path](wirebot-single-server-default.md) when the accepted hosting profile calls for one persistent OpenClaw server. Do not require a second server, cross-server SSH, a particular provider, a public Focusa endpoint or a specific sample path. Preserve Proto's existing requirements, managed isolated tenant profiles, and the dedicated full-Sovereign VPS/private-mesh/local-body invariants. A local interactive body is not another server. A separately approved multi-host installation is the same logical portfolio with explicit per-resource placement and verified remote bindings, not multiple competing owner identities.
