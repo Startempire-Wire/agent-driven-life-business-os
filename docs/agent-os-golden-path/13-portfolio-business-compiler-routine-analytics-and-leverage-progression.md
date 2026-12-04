@@ -165,6 +165,116 @@ A routine scope may be one business, one product/service, a life domain, a share
 
 Cross-business routines must retain per-business data/authority boundaries and explicit attribution. "Primary business" is a UI convenience only.
 
+### 4A. Proposed owner-domain organization and topology-independent binding
+
+**Status:** additive design proposal for owner review; not an installed capability, implementation admission, new entitlement, or change to the current release workset. This extends the portfolio map and Stage 5 discovery procedure, not the owner constitution or the canonical project/runtime stores.
+
+**Intent.** Give the Operating Partner a stable, navigable map of life and businesses that works for a new customer on one server, an existing distributed installation, and future topology changes. A folder, project, workstream, domain and physical placement are not interchangeable.
+
+#### Default domain templates
+
+The existing Global Owner Workspace is a logical owner-resource index, not an additional cognitive project, filesystem root, database or source of mutation authority. Preserve its existing Inbox, Life, Businesses, Projects, Assets, Knowledge, Routines, Outcomes and Archive views where adopted. Extend the Life and Businesses branches; the other views reference the same records and must not create copies.
+
+Use the seven-spoke Wheel of Life tradition (Zig Ziglar) as the proposed default Life template, and a corresponding proposed business function template:
+
+| Life | Each business |
+|---|---|
+| Mental | Strategy and leadership |
+| Spiritual | Product and service development |
+| Physical | Marketing and brand |
+| Family | Sales and prospecting |
+| Financial | Operations and fulfillment |
+| Personal | Finance and accounting |
+| Career | People and administration |
+
+Columns are independent, not one-to-one mappings. Categories are enduring organizational domains, not obligations, automatically created agents, mandatory routines, or automatically registered Focusa projects. The owner may rename, extend, subdivide, omit irrelevant domains or use more appropriate industry/life templates; use stable scoped references rather than labels for identity. Preserve the existing shared-functions branch (including legal/compliance, research and infrastructure); shared services are represented once with explicit beneficiary relationships and their own authority boundaries, not copied into each business. Distinguish personal finances, career and business finance while allowing qualified cross-domain references. Do not assume that a domain's absence from the discovered evidence means it is inactive or empty.
+
+Example (organizational paths, not a filesystem or authority prescription):
+
+```text
+Global Owner Workspace
+  Life
+    Financial
+      Personal cash-flow review
+    Career
+      Professional development
+  Businesses
+    Business A
+      Sales and prospecting
+        Prospecting
+          Local services campaign
+      Product and service development
+        Existing product project (reference)
+    Business B
+      Sales and prospecting
+        Separate prospecting work (reference)
+    Shared functions (existing portfolio branch)
+      Shared CRM integration (one owner, multiple beneficiaries)
+  Projects / Routines / Outcomes / other views (references to the same records)
+```
+
+Prospecting is a reusable capability/template; Business A and Business B have distinct operational data, grants, objectives and outcomes. A continuing responsibility survives completion of its finite campaigns. Do not create a Focusa project or directory for every empty category or task. A domain may bind to an existing or newly justified Focusa project/workstream when it has a durable governed objective, owner, scope and continuity. Nested organizational groupings can refer to separate projects/workstreams at any depth without requiring recursive Workstream ownership. Tasks, Workpoints, Focus Stack frames, routines and artifacts retain their existing native meanings.
+
+#### Three independent concerns, existing owners
+
+| Concern | Owner and rule |
+|---|---|
+| Logical organization / domain relationships | Wirebot's existing portfolio and Operator World Model, projected by Wirebot App; reuse the owner resource index and existing relation owner. Rebuildable views, not a new project/task/memory database. |
+| Governed cognitive identity | Focusa owns verified Project Scope, Workstream, continuity, trajectory, Workpoint, attachment, authority and evidence. Resolve exact existing identities and current revisions; do not derive them from a folder name, portfolio parent, agent label, host or task prose. |
+| Physical placement | Existing deployment handoff, private binding matrix, OpenClaw agent-workspace settings and product/Veragensia placement owners record host, root, repository and working subpath, runtime and private transport as applicable. A path needs its environment; a transport is never a grant. |
+
+Read [Focusa's Workstream-rooted foundation](https://github.com/Startempire-Wire/focusa/blob/main/docs/158-workstream-rooted-cognitive-runtime-canonical-state-partitioning-and-foundation-migration-spec.md) and [Workstream root source](https://github.com/Startempire-Wire/focusa/blob/main/crates/focusa-core/src/workstream_root.rs). Multiple isolated Workstreams under one Project Scope and nested attention within a Workstream are distinct from recursive Workstream parentage. The inspected WorkstreamRoot has no parent-workstream field. Do not introduce recursive cognitive containment, implicit inherited authority, cross-workstream tactical mutation, or rekey existing roots to emulate an organizational tree. If a genuine cross-project relationship requires a Focusa-native semantic extension, reconcile with its existing ontology/relation owners and [proposed Spec 195 project-network contract](https://github.com/Startempire-Wire/focusa/blob/main/docs/195-focusa-project-network-coordination-and-mission-federation-spec.md) rather than inventing another relation authority. Spec 195 is not an installed prerequisite for basic portfolio categorization.
+
+Keep one exact source-qualified identity and one execution owner per resource/effect, with a primary organizational location where meaningful and additional authorized reference links. Reject containment cycles, ambiguous bindings, duplicate identity, stale references and unauthorized edge disclosure; do not double-count a shared task, outcome or financial contribution in rollups. Domain membership does not confer visibility, task assignment, credentials, authority, scheduler admission, completion or access to another tenant. Preserve the existing native task discovery and portfolio-selection cycle; no mirrored master tasks or new scheduler, daemon, graph store, database, model service or mandatory optional component.
+
+#### Business-root binding and task projections (proposed clarification)
+
+A business with ongoing governed operational work should have an explicit business-level Focusa Project Scope and a verified native task attachment for work actually owned by that scope. Prefer reusing its existing canonical root and Beads attachment (or other supported native task provider). On a new Beads-backed root, the conventional layout is `.focusa-project.json`, `.beads/`, and the business's functional working subpaths. Focusa Project Bootstrap checks for the root's `.beads` directory and Genesis reads the root's `.beads/issues.jsonl` export. Neither discovery nor a marker is proof of authority. Resolve the exact host-qualified root, Workstream/continuity, working subpath, attachment, native task identity, current grant and Workpoint before governed effects. Do not assume every business is a software repository, or initialize Git/Beads merely to make a detector pass. Reuse a qualified non-Git/provider path where supported; otherwise record the actual product gap before proposing a change.
+
+Example for a newly admitted local business-owned scope (illustrative, not a migration plan):
+
+```text
+business-root/
+  .focusa-project.json
+  .beads/                  # native business-owned tasks, if Beads is selected
+  strategy/
+  product/
+  marketing/
+  sales/prospecting/
+  operations/
+  finance/
+  people/
+```
+
+Functional folders can be working subpaths of the business scope; only independently justified governed projects need their own root/marker/task attachment. An existing independently bound product or campaign retains its own native tasks and exact scope, even when logically categorized beneath this business. A business root's task view includes its directly owned tasks plus authorized references to relevant child projects' tasks; a category view filters that same set, and the owner-level portfolio aggregates business and life views without copying records. Scope-qualified IDs and revision/coverage metadata survive every rollup. A business is enduring organizational membership, never an automatically closing Beads parent task.
+
+Flow Mesh, when qualified, projects the incumbent native task sources through its existing project spaces and identity/revision mapping; it does not need a separate engine, ledger, Beads copy, or new task authority per business or category. A business-wide view may join multiple project spaces by authorized portfolio membership; do not reparent cross-project tasks or treat a synthetic aggregate as a native project. Keep any supported bidirectional edit routed to its exact native owner, not a rollup. Native-source fallback remains available under the existing portfolio contract. The business-root rollup is a proposed view requirement, not evidence that the currently installed Flow Mesh already provides it.
+
+Source check: [Focusa directory detection](https://github.com/Startempire-Wire/focusa/blob/main/docs/current/PROJECT_DIRECTORY_DETECTION.md), [Bootstrap discovery](https://github.com/Startempire-Wire/focusa/blob/main/crates/focusa-api/src/routes/project_bootstrap_support.rs), [Genesis Beads discovery](https://github.com/Startempire-Wire/focusa/blob/main/crates/focusa-api/src/routes/project_genesis_support.rs), [Work Rail closure](https://github.com/Startempire-Wire/focusa/blob/main/crates/focusa-api/src/routes/work_rail.rs), [Flow Mesh authority](https://github.com/Startempire-Wire/flow-mesh/blob/master/AGENTS.md), and [Flow Mesh project-space schema](https://github.com/Startempire-Wire/flow-mesh/blob/master/internal/db/migrations/001_initial_schema.sql). The inspected Work Rail Beads closure function specifically requires a canonical Git root with a `.git` directory; Flow Mesh's server project-space model is repository-oriented. Do not claim complete non-Git business-root closure or projection support until exercised. Reconcile the existing native portfolio contracts and live root/attachment/mesh mappings first.
+
+Acceptance: verify root detection, Bootstrap/Genesis or applicable existing-provider binding, exact native task/Workpoint association and authorized readback in a disposable business scope. Test a functional subpath plus an independently bound project, deduplicated category/business/owner projections, native fallback, wrong-scope rejection, and fresh-session continuity. Exercise non-Git and remote binding paths separately or record their precise unsupported route and owning repair. No production changes are authorized by this clarification.
+
+#### Placement default and brownfield reconciliation
+
+Apply the existing [single-server Golden Path](wirebot-single-server-default.md) when the accepted hosting profile calls for one persistent OpenClaw server. Do not require a second server, cross-server SSH, a particular provider, a public Focusa endpoint or a specific sample path. Preserve Proto's existing requirements, managed isolated tenant profiles, and the dedicated full-Sovereign VPS/private-mesh/local-body invariants. A local interactive body is not another server. A separately approved multi-host installation is the same logical portfolio with explicit per-resource placement and verified remote bindings, not multiple competing owner identities.
+
+For a fresh installation, seed logical domain references from the accepted Stage 5 audit and use verified existing or newly justified project/workstream bindings; empty/default categories do not demand pre-created physical folders. For a brownfield installation, including a split controller and execution host, perform read-only discovery through owning interfaces before adopting or changing the affected bindings:
+
+1. Inventory authorized hosts, runtime/agent workspace configuration, source checkouts, live workspaces, shared execution/artifact roots, existing project markers, registered local/remote bindings, working subpaths, continuity/trajectory/Workpoint, native task/routine/CRM/asset sources and portfolio relationships. Record provenance, versions, freshness and inaccessible complement. Protect private paths, identities, credentials and records in the deployment's private handoff, not portable documentation.
+2. Reconcile source checkout versus live deployment, shared versus private roots, owner cognitive workspace versus product scopes, and session/cache/state directories versus real project roots. Match exact verified identity, not directory similarity or Git ancestry. Compare with the deployment's existing Project Binding Matrix and native portfolio implementation; flag missing, duplicate, ambiguous, orphaned and stale mappings. A controller-local fallback or new Git initialization is not a remedy for an unresolved remote binding.
+3. Propose the smallest additive domain/reference changes through the incumbent owner. Reuse directories and bindings as they are; do not move, rename, sync or create roots or rebind continuity merely for tidy classification. Preserve existing source and live roles, private/shared ACLs, per-business CRM records, product projects and ongoing work. Leave unresolved references visibly unverified and prevent only the affected unauthorized or unverified consequential operation; continue independent authorized work.
+4. If an actual placement migration is separately authorized, use the owning service's verified migration/rebind, backup, readback and rollback contract; preserve the same logical domain membership and project/workstream continuity. Do not treat a change in an organizational path as migration, or assume physical root changes are supported by current Focusa APIs. Establish exact remote/local identity and Resume before governed writes; an advisory Ready card or registered binding alone is insufficient.
+
+#### Acceptance and handoff (proposed; no runtime proof claimed)
+
+- Single-host fixture: one approved deployment and one Operating Partner; classify a life responsibility and two businesses, bind existing governed work, select exact native work and demonstrate useful authorized progress without a second server, duplicate store, or artificial empty projects.
+- Distributed fixture/brownfield: authorized controller/source/live roots retain their distinct physical roles and same logical references; exercise exact binding and fresh-session resumption, with no fallback; where identity/Resume is not yet verified, record the failed route and continue the independent eligible lane. Read-only live inventory precedes any separately authorized mutation.
+- Hierarchy and isolation: nest prospecting under the correct business, attach distinct campaigns, reuse a shared template and service without shared client data or duplicate tasks, demonstrate life/business separation, multiple authorized views and deduplicated rollup; reject ambiguity, cycles, cross-tenant references and privilege inheritance.
+- Lifecycle and recovery: add/complete a finite native task and observe its existing portfolio projection; retain the enduring domain; a new session/agent reconstructs the correct relationship and scope. Reclassify a reference without rekeying the governed work. If supported and authorized, test placement change and rollback with exact receipts and no duplicate runtime.
+- Product-owner handoff: Wirebot Core/App extend existing portfolio discovery, selection and projection only as required; Focusa retains governed primitives; Golden Path/installer reuses current placement and audit steps. Existing accepted work and releases continue; this proposal is not an implementation or pilot grant. Record repository/source, deployed version, live evidence, gaps and next owner/action separately.
+
+Source reconciliation for this proposal: this document's existing §4 and shared-functions model; [Stage 5 full discovery](12-full-surface-business-discovery-audit-and-workforce-inference.md); [single-server default](wirebot-single-server-default.md); [Operator World Model doctrine](../11-operator-world-model-chief-of-staff-doctrine.md); [SOVOS agent/product ownership](../../AGENTS.md); Focusa Workstream root and Spec 158; proposed Spec 195. Existing private binding and master-portfolio documentation were consulted for compatibility, not copied into this public repository. Source review is not live server or installed runtime verification.
+
 ## 5. Execution substrate by accepted hosting profile
 
 The **full-Sovereign dedicated** profile assumes:
