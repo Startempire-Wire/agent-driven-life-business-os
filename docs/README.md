@@ -26,6 +26,10 @@
 | Owner notification / response channels | [`../SOVOS_OWNER_NOTIFICATION_AND_RESPONSE_CHANNEL.md`](../SOVOS_OWNER_NOTIFICATION_AND_RESPONSE_CHANNEL.md) |
 | Cross-product refs / freshness / replay | [`../CROSS_PRODUCT_SEAM_CONTRACT.md`](../CROSS_PRODUCT_SEAM_CONTRACT.md) |
 
+## Portfolio-wide operational architecture (incubating)
+
+- [SOVOS Portfolio-Wide Operational Architecture](SOVOS_PORTFOLIO_WIDE_OPERATIONAL_ARCHITECTURE.md) — iterative, public-safe capability, cross-repository seam and workflow map; server-agent reconciliation and independent review pending. Extends navigation across the wider portfolio without replacing product ownership, the current ecosystem architecture, Master Loop, Golden Path or Wirebot runtime BOM. Use its review protocol for evidence-based corrections; private deployment evidence remains in owning restricted records.
+
 ## Master Loop — full specified implementation
 
 **P0 — Integrated Drives and Outcome Reinforcement (owner direction 2026-11-28):** [v1.0.0 implementation specification](SOVOS_INTEGRATED_DRIVES_AND_REINFORCEMENT_SPEC.md). Compose existing primitives, implement missing seams, verify real autonomous outcomes and reciprocal learning across all qualified surfaces. This is an implementation obligation, not runtime completion or an expanded authority grant.
